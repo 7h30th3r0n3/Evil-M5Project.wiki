@@ -1,0 +1,1 @@
+BadUSB attacks by emulating keyboard/mouse inputs to execute predefined scripts or commands with provided script.
