@@ -1,0 +1,1 @@
+Detect and save Flipper Zero with Bluetooth enabled near you and detect BLE SPAM.
