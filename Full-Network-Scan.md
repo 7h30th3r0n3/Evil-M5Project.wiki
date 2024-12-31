@@ -1,0 +1,1 @@
+Conduct a full network scan to identify connected devices, open ports, and running services.
