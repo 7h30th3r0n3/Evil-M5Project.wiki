@@ -1,0 +1,1 @@
+Capture and analyze WPA/WPA2 handshakes with multiple ESP32 Sniffer Slave on hopping or static channel.
