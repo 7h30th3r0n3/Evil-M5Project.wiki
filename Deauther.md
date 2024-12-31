@@ -1,0 +1,1 @@
+Send deauthentication frames and sniff 4-Way handshakes and PMKID in parrallel.
