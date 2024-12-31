@@ -1,0 +1,1 @@
+Monitor the device remotely via a simple web interface. Check credentials, download/upload/edit files on sdcard, Setup portal, Run BadUSBScript remotly, Scan local network and monitor status.
