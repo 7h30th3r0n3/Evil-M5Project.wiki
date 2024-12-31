@@ -1,0 +1,1 @@
+Perform network and port scans to discover devices and services, checking hosts' status.
