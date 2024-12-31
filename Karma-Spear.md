@@ -1,0 +1,1 @@
+Try Karma Attack on captured open network during wardriving session.
