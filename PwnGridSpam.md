@@ -1,0 +1,1 @@
+Spam face and message on pwnagotchi devices nearby, causing a Denial of Screen PWND.
