@@ -3,7 +3,7 @@
 - [Network Cloning](Network-Cloning)
 - [Captive Portal Management](Captive-Portal-Management)
 - [Check Credential](Check-Credential)
-- [Probes Attack](Probes-Attack)
+- [Probes Attack](Probe-Attack)
 - [Sniffing Probes](Sniffing-Probes)
 - [Karma Attack](Karma-Attack)
 - [Automated Karma Attack](Automated-Karma-Attack)
