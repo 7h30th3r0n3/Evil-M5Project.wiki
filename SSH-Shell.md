@@ -1,0 +1,1 @@
+Connect to SSH servers directly from the device, allowing command execution via an on-device shell.
