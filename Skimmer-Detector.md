@@ -1,0 +1,1 @@
+Detect potential Bluetooth skimmers using HC-03, HC-05, and HC-06 modules.
