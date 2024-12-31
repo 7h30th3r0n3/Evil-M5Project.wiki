@@ -1,0 +1,1 @@
+Conduct raw packet captures in a pcap on static channel for in-depth analysis of exchanged WiFi network data.
