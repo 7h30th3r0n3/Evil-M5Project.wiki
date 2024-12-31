@@ -1,0 +1,1 @@
+Capture traffic from connected clients to analyze communications and detect potential vulnerabilities and information leaks.
