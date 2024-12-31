@@ -1,6 +1,6 @@
 - [Scan WiFi](Scan-WiFi)
 - [Select WiFi](Select-WiFi)
-- [Network Cloning](Network-Cloning)
+- [Clone & Details](Clone-&-Details)
 - [Captive Portal Management](Captive-Portal-Management)
 - [Check Credential](Check-Credential)
 - [Probes Attack](Probe-Attack)
