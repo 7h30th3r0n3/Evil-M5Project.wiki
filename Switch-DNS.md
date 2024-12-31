@@ -1,0 +1,1 @@
+Change IP of DNS spoofing to redirect HTTP requests to a captive portal on local network.
