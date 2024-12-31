@@ -1,0 +1,1 @@
+Try Karma Attack on nearby probes automatically.
