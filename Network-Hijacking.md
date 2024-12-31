@@ -1,0 +1,1 @@
+Perform the entire process interactively with automated guidance.
