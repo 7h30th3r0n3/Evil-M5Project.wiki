@@ -1,0 +1,1 @@
+Crawl websites to extract information, ensuring authorization to crawl before use.
