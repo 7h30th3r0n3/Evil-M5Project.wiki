@@ -1,0 +1,1 @@
+Detect printers with open port 9100 on the connected network.Print files stored on the SD card to detected printers. Check printer status using SNMP for toner levels, paper status, and device errors.
