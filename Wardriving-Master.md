@@ -1,0 +1,1 @@
+Perform Wardriving with multiple esp32 wardriving slave to map networks in a defined area, analyzing signals and identifying access points.
