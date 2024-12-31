@@ -1,5 +1,5 @@
-- [Scan WiFi Network](Scan-WiFi-Network)
-- [Select WiFi Network](Select-WiFi-Network)
+- [Scan WiFi](Scan-WiFi)
+- [Select WiFi](Select-WiFi)
 - [Network Cloning](Network-Cloning)
 - [Captive Portal Management](Captive-Portal-Management)
 - [Check Credential](Check-Credential)
