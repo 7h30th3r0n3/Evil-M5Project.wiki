@@ -21,11 +21,11 @@ Evil-M5Project is a feature-rich framework designed to aid in understanding netw
 
 ## All Evil-M5Project Features 
 
-- **WiFi Network Scanning**: Identify and display nearby WiFi networks.
+- **Scan WiFi Network**: Identify and display nearby WiFi networks.
+- **Select WiFi Network**: Select the wifi network you want to target.
 - **Network Cloning**: Check information and replicate networks for deploying html portal page.
 - **Captive Portal Management**: Create and operate a captive portal to prompt users with a page upon connection.
-- **Credential Handling**: Capture and manage portal credentials.
-- **Remote Web Server**: Monitor the device remotely via a simple web interface. Check credentials, download/upload/edit files on sdcard, Setup portal, Run BadUSBScript remotly, Scan local network and monitor status.
+- **Check Credential**: Check captured credentials.
 - **Probes Attack**: Send random or customized probes to counter Sniffer.
 - **Sniffing Probes**: Sniff and store nearby probes on an SD card.
 - **Karma Attack**: Try a simple Karma Attack on a captured probe.
@@ -58,7 +58,8 @@ Evil-M5Project is a feature-rich framework designed to aid in understanding netw
 - **Switch DNS**: Change IP of DNS spoofing to redirect HTTP requests to a captive portal on local network.
 - **Network Hijacking**: Perform the entire process interactively with automated guidance.
 - **Printer Attack**: Detect printers with open port 9100 on the connected network.Print files stored on the SD card to detected printers. Check printer status using SNMP for toner levels, paper status, and device errors.
-- **WebUi BadUSB**: Start BadUSB attacks via a web interface.
+
+- **Remote Web Server**: Monitor the device remotely via a simple web interface. Check credentials, download/upload/edit files on sdcard, Setup portal, Run BadUSBScript remotly, Scan local network and monitor status.
 - **Customing Theming**: Customize the tool’s interface and themes to tailor the appearance for specific preferences or mission needs.
 
 ---
@@ -93,4 +94,5 @@ Stay updated and connect with other users:
 --- 
 
 Explore the tabs to dive deeper into each topic and unlock the full potential of Evil-M5Project!
-UNDER CONSTRUCTION ! 
+
+# UNDER CONSTRUCTION ! 
