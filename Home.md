@@ -73,6 +73,7 @@ Working devices include:
 - **M5Core2** 
 - **M5Stack Fire**
 - **M5AtomS3**
+- **M5Core3**
 
 Beta :
 - **M5Stick Cplus 1.1**
