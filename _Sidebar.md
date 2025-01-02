@@ -35,5 +35,4 @@
 - [Switch DNS](Switch-DNS)
 - [Network Hijacking](Network-Hijacking)
 - [Printer Attack](Printer-Attack)
-- [Remote Web Server](Remote-Web-Server)
 - [Custom Theming](Custom-Theming)
