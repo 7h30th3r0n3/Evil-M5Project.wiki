@@ -1,5 +1,9 @@
 Designed to spam face and name on all pwnagotchi devices nearby and can be used to causing a DoSPWND (Denial Of Screen PWND part).
 You can change the face and message sended in a text file. 
+ 
+<div align="center"> 
+    <img src="https://github.com/7h30th3r0n3/PwnGridSpam/blob/main/1.jpg" width=50% align="center" >
+ </div>
 
 Perfect for showcasing at events like DEFCON or BlackHat.😜
 
@@ -11,9 +15,6 @@ Perfect for showcasing at events like DEFCON or BlackHat.😜
     </a>
 </div>
 
- <div align="center"> 
-    <img src="https://github.com/7h30th3r0n3/PwnGridSpam/blob/main/1.jpg" width=50% align="center" >
- </div>
 
 It's also available standalone on any esp32 here : https://github.com/7h30th3r0n3/PwnGridSpam
 
