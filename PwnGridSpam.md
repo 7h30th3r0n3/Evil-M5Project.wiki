@@ -5,8 +5,6 @@ You can change the face and message sended in a text file.
     <img src="https://github.com/7h30th3r0n3/PwnGridSpam/blob/main/1.jpg" width=50% align="center" >
  </div>
 
-Perfect for showcasing at events like DEFCON or BlackHat.😜
-
 ## Demo
 <div align="center">
    Thx to sasquatch !!! 💕<br>
