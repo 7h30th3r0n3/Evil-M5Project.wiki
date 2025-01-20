@@ -1,6 +1,6 @@
 Inspired by the great work of Samy Karmar's : https://github.com/samyk/poisontap
 
-**Poison tap attack**:
+**Web Siphoning Cookie**:
    - Provide a Web page that charge multiple hidden iframes with different domain.
    - When the iframes is loaded, the domain is spoofed and answer a javascript that grab the cookie for this domain.
    - The cookies is send to the webserver that save it on the sdcard.
