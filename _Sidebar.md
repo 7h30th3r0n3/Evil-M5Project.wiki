@@ -35,5 +35,5 @@
 - [Switch DNS](Switch-DNS)
 - [Network Hijacking](Network-Hijacking)
 - [Printer Attack](Printer-Attack)
-- [Poison Tap](Poison‐tap)
+- [Web Siphoning Cookie](Web-Siphoning-Cookie)
 - [Custom Theming](Custom-Theming)
