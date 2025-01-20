@@ -1,4 +1,4 @@
-Inspired by the great work of Samy Karmar's : https://github.com/bitslip6/poisontap
+Inspired by the great work of Samy Karmar's : https://github.com/samyk/poisontap
 
 **Poison tap attack**:
    - Provide a Web page that charge multiple hidden iframes with different domain.
