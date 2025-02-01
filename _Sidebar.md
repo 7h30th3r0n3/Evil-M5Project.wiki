@@ -36,4 +36,5 @@
 - [Network Hijacking](Network-Hijacking)
 - [Printer Attack](Printer-Attack)
 - [Web Siphoning Cookie](Web-Siphoning-Cookie)
+- [Honeypot](Honeypot)
 - [Custom Theming](Custom-Theming)
