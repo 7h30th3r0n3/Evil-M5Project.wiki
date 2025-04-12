@@ -64,25 +64,87 @@ Evil-M5Project is a feature-rich framework designed to aid in understanding netw
 
 ---
 
-## Supported Hardware
+## Compatible Hardware
+<h2>🧱 M5Stack Devices</h2>
+<table>
+  <tr>
+    <th>Device</th>
+    <th>Links to buy</th>
+  </tr>
+  <tr>
+    <td>M5Stack Core2</td>
+    <td><a href="https://shop.m5stack.com/products/m5stack-core2-esp32-iot-development-kit-v1-1?ref=7h30th3r0n3">M5Stack</a> / <a href="https://s.click.aliexpress.com/e/_DBIMh8l">AliExpress</a></td>
+  </tr>
+  <tr>
+    <td>M5Cardputer</td>
+    <td><a href="https://shop.m5stack.com/products/m5stack-cardputer-kit-w-m5stamps3?ref=7h30th3r0n3">M5Stack</a> / <a href="https://s.click.aliexpress.com/e/_DBzWP6B">AliExpress</a></td>
+  </tr>
+  <tr>
+    <td>M5Stack Fire</td>
+    <td><a href="https://shop.m5stack.com/products/m5stack-fire-iot-development-kit-psram-v2-7?ref=7h30th3r0n3">M5Stack</a></td>
+  </tr>
+  <tr>
+    <td>M5Stack Core1</td>
+    <td><a href="https://shop.m5stack.com/products/atoms3-dev-kit-w-0-85-inch-screen?ref=7h30th3r0n3">M5Stack</a></td>
+  </tr>
+  <tr>
+    <td>M5Stack AWS</td>
+    <td><a href="https://shop.m5stack.com/products/atoms3-dev-kit-w-0-85-inch-screen?ref=7h30th3r0n3">M5Stack</a></td>
+  </tr>
+  <tr>
+    <td>M5Stack CoreS3</td>
+    <td><a href="https://shop.m5stack.com/products/m5stack-cores3-esp32s3-lotdevelopment-kit?ref=7h30th3r0n3">M5Stack</a> / <a href="https://s.click.aliexpress.com/e/_DlFvqIT">AliExpress</a></td>
+  </tr>
+  <tr>
+    <td>M5Stack CoreS3 SE</td>
+    <td><a href="https://shop.m5stack.com/products/m5stack-cores3-se-iot-controller-w-o-battery-bottom?ref=7h30th3r0n3">M5Stack</a></td>
+  </tr>
+  <tr>
+    <td>M5AtomS3 (GPS needed)</td>
+    <td><a href="https://shop.m5stack.com/products/atoms3-dev-kit-w-0-85-inch-screen?ref=7h30th3r0n3">M5Stack</a></td>
+  </tr>
+  <tr>
+    <td>↳ GPS Module</td>
+    <td><a href="https://shop.m5stack.com/products/atomic-gps-base-m8030-kt?ref=7h30th3r0n3">M5Stack</a></td>
+  </tr>
+  <tr>
+    <td>LLM Module</td>
+    <td><a href="https://shop.m5stack.com/products/m5stack-llm-large-language-model-module-kit-ax630c?ref=7h30th3r0n3">M5Stack</a> / <a href="https://s.click.aliexpress.com/e/_omg0Ezb">AliExpress</a></td>
+  </tr>
+</table>
 
-Evil-M5Project supports multiple M5Stack devices and ESP32-based hardware. 
-
-Working devices include:
-- **M5Cardputer**
-- **M5Core2** 
-- **M5Stack Fire**
-- **M5AtomS3**
-- **M5Core3**
-
-Beta :
-- **M5Stick Cplus 1.1**
-- **M5Stick Cplus 2**
-- **CYD2USB**
-
-Additional hardware options, such as GPS modules and external antennas, can enhance functionality for specific features like wardriving.
-
-
+<h2>🧪 In Beta</h2>
+<table>
+  <tr>
+    <th>Device</th>
+    <th>Links</th>
+  </tr>
+  <tr>
+    <td>CYD2USB</td>
+    <td><a href="https://s.click.aliexpress.com/e/_oCIMyQN">AliExpress</a></td>
+  </tr>
+  <tr>
+    <td>CYD1USB</td>
+    <td><em>(No link yet)</em></td>
+  </tr>
+  <tr>
+    <td>M5Stick v1.1</td>
+    <td><a href="https://s.click.aliexpress.com/e/_olZdFPx">AliExpress</a></td>
+  </tr>
+  <tr>
+    <td>M5Stick v2</td>
+    <td><a href="https://s.click.aliexpress.com/e/_oBAJVn3">AliExpress</a></td>
+  </tr>
+</table>
+</div>
+<h2>📦 Required Extras</h2>
+<ul>
+  <li><strong>SD Card</strong> (FAT32, SDHC, max 16Go – 8Go is already enough)</li>
+  <li><strong>GPS Module</strong>: 
+    <a href="https://shop.m5stack.com/products/gps-bds-unit-with-sma-antenna-at6668">M5Stack</a> / 
+    <a href="https://s.click.aliexpress.com/e/_oB7Yknf">DIY</a>
+  </li>
+</ul>
 ---
 
 ## Join the Community
