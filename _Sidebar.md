@@ -38,4 +38,5 @@
 - [Web Siphoning Cookie](Web-Siphoning-Cookie)
 - [Honeypot](Honeypot)
 - [LLM Chat Stream](LLM-Chat-Stream)
+- [EvilChatMesh](EvilChatMesh)
 - [Custom Theming](Custom-Theming)
