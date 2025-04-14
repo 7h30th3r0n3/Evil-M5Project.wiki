@@ -41,4 +41,5 @@
 - [EvilChatMesh](EvilChatMesh)
 - [Auto Deauther](Auto-Deauther)
 - [Evil Twin](Evil-Twin)
+- [Mouse Jiggler](Mouse-Jiggler)
 - [Custom Theming](Custom-Theming)
