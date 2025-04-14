@@ -1,4 +1,4 @@
-===========================
+
  EvilOllama - Secure LLM Server Setup for Cardputer
 ===========================
 
@@ -9,14 +9,14 @@
 ---------------------------
 - PC running Linux / WSL / Raspberry Pi 5 (8GB) ( or less but consider LLM need a lot of ressources)
 - Domain name (e.g., 7h30th3r0n3.com)
-- Port 443 open to the internet
+- Port 443 open to the internet (you can stay locally)
 - M5Stack Cardputer (ESP32-S3)
 - Wi-Fi access for Cardputer
 
 ---------------------------
 🧰 1. Install Ollama
 ---------------------------
-1. Install Ollama on the Pi:
+1. Install Ollama:
    curl -fsSL https://ollama.com/install.sh | sh
 
 2. Pull a lightweight model:
@@ -28,10 +28,10 @@
 4. Test it locally:
    curl -X POST http://localhost:11434/api/generate \
      -H "Content-Type: application/json" \
-     -d '{"model": "tinyllama", "prompt": "Hello!", "stream": false}'
+     -d '{"model": "tinyllama", "prompt": "Hello!", "stream": true}'
 
 ---------------------------
-🔐 2. Install and Configure Apache
+🔐 2. Install and Configure Apache for authenticated access
 ---------------------------
 1. Install Apache and required modules:
    sudo apt install apache2 apache2-utils
@@ -87,3 +87,6 @@ curl -u userchoosen:YourPasswordHere \
 ---------------------------
 🎉 Ready for Cardputer!
 ---------------------------
+
+
+You can now enter all the informations in config.txt file in config folder, restart the carputer and enjoy ! 
