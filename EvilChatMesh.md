@@ -69,8 +69,8 @@
 
 Simple ESP32 boards can relay mesh messages without UI:
 - These repeaters are useful for extending range.
-- Can optionally print chat messages to Serial.
-
+- Can optionally print chat messages to Serial.  
+https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/slave/EvilChatMesh-Relay.ino
 ---
 
 ## 🎉 Ready to Chat!
