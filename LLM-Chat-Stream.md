@@ -16,47 +16,58 @@
 ---------------------------
 🧰 1. Install Ollama
 ---------------------------
+
 1. Install Ollama:
+```
    curl -fsSL https://ollama.com/install.sh | sh
-
+```
 2. Pull a lightweight model:
+```
    ollama pull tinyllama
-
+```
 3. Start the Ollama server:
+```
    ollama serve &
-
+```
 4. Test it locally:
+```
    curl -X POST http://localhost:11434/api/generate \
      -H "Content-Type: application/json" \
      -d '{"model": "tinyllama", "prompt": "Hello!", "stream": true}'
-
+```
 ---------------------------
 🔐 2. Install and Configure Apache for authenticated access
 ---------------------------
 1. Install Apache and required modules:
+```
    sudo apt install apache2 apache2-utils
    sudo a2enmod ssl proxy proxy_http headers auth_basic rewrite
-
+```
 2. Set up basic HTTP authentication:
-   sudo htpasswd -c /etc/apache2/.htpasswd theotherone
-
+```
+sudo htpasswd -c /etc/apache2/.htpasswd theotherone
+```
 ---------------------------
 🌐 3. Enable SSL with Let's Encrypt
 ---------------------------
 1. Install certbot:
-   sudo apt install certbot python3-certbot-apache
-
+```
+sudo apt install certbot python3-certbot-apache
+```
 2. Run the setup:
-   sudo certbot --apache
-
+```
+sudo certbot --apache
+```
 ---------------------------
 🛡️ 4. Secure Reverse Proxy Configuration
 ---------------------------
+
 1. Edit the main SSL virtual host:
-   sudo nano /etc/apache2/sites-available/000-default-le-ssl.conf
-
+```   
+sudo nano /etc/apache2/sites-available/000-default-le-ssl.conf
+```
 2. Add this inside <VirtualHost *:443>:
-
+```
     # Redirect /evilOllama to Ollama locally
     RedirectMatch 301 ^/evilOllama$ /evilOllama/
 
@@ -70,17 +81,21 @@
         Require valid-user
         RequestHeader set Authorization expr=%{HTTP:Authorization}
     </Location>
-
+```
 3. Reload Apache:
-   sudo systemctl reload apache2
+```
+sudo systemctl reload apache2
+```
 
 ---------------------------
 🧪 5. Test the Secured Endpoint
 ---------------------------
+```
 curl -u userchoosen:YourPasswordHere \
   -X POST https://yourdomain.com/evilOllama/api/generate \
   -H "Content-Type: application/json" \
-  -d '{"model": "tinyllama", "prompt": "Hello evil server!", "stream": false}'
+  -d '{"model": "tinyllama", "prompt": "Hello evil server!", "stream": true}'
+```
 
 ✅ You should receive a JSON response from tinyllama.
 
