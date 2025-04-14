@@ -58,6 +58,11 @@ Evil-M5Project is a feature-rich framework designed to aid in understanding netw
 - **Switch DNS**: Change IP of DNS spoofing to redirect HTTP requests to a captive portal on local network.
 - **Network Hijacking**: Perform the entire process interactively with automated guidance.
 - **Printer Attack**: Detect printers with open port 9100 on the connected network.Print files stored on the SD card to detected printers. Check printer status using SNMP for toner levels, paper status, and device errors.
+- **EvilChatMesh**: Offline, ESP-NOW based IRC-style chat between Cardputers with presence and command support.
+- **AutoDeauther**: Automatically detect EAPOL handshakes and send targeted deauth packets with passive beacon association.
+- **Evil Twin Attack**: Clone a target SSID, create a captive portal, and force clients onto it using continuous deauth.
+- **Mouse Jiggler**: Simulate USB mouse movement to prevent screen lock or idle timeout with cute bunny animation.
+
 
 - **Remote Web Server**: Monitor the device remotely via a simple web interface. Check credentials, download/upload/edit files on sdcard, Setup portal, Run BadUSBScript remotly, Scan local network and monitor status.
 - **Customing Theming**: Customize the tool’s interface and themes to tailor the appearance for specific preferences or mission needs.
