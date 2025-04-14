@@ -40,4 +40,5 @@
 - [LLM Chat Stream](LLM-Chat-Stream)
 - [EvilChatMesh](EvilChatMesh)
 - [Auto Deauther](Auto-Deauther)
+- [Evil Twin](Evil-Twin)
 - [Custom Theming](Custom-Theming)
