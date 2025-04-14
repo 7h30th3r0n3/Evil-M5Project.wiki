@@ -37,4 +37,5 @@
 - [Printer Attack](Printer-Attack)
 - [Web Siphoning Cookie](Web-Siphoning-Cookie)
 - [Honeypot](Honeypot)
+- [LLM Chat Stream](LLM-Chat-Stream)
 - [Custom Theming](Custom-Theming)
