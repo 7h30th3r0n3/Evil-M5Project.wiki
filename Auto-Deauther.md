@@ -1,5 +1,4 @@
 # AutoDeauther - Autonomous EAPOL/Deauth Detection & Disruption
-===========================
 
 🛡️ EAPOL handshake sniffer + active deauthentication system. Auto-switching channels, auto-detecting new APs, and sniffing handshakes.
 
