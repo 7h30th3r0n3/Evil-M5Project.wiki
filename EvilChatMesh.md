@@ -1,5 +1,4 @@
 # EvilChatMesh - Offline ESP-NOW Mesh Chat for M5Stack Cardputer
-===========================
 
 📡 A decentralized, infrastructure-less IRC-style chat system built for M5Stack Cardputer and ESP32 devices using ESP-NOW. Fully local, low-power, and mesh-friendly.
 
