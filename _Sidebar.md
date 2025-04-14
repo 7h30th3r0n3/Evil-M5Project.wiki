@@ -39,4 +39,5 @@
 - [Honeypot](Honeypot)
 - [LLM Chat Stream](LLM-Chat-Stream)
 - [EvilChatMesh](EvilChatMesh)
+- [Auto Deauther](Auto-Deauther)
 - [Custom Theming](Custom-Theming)
