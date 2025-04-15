@@ -8,7 +8,7 @@
 ✅ Prerequisites
 ---------------------------
 - PC running Linux / WSL / Raspberry Pi 5 (8GB) ( or less but consider LLM need a lot of ressources)
-- Domain name (e.g., 7h30th3r0n3.com)
+- Domain name (e.g., 7h30th3r0n3.fr)
 - Port 443 open to the internet (you can stay locally)
 - M5Stack Cardputer (ESP32-S3)
 - Wi-Fi access for Cardputer
