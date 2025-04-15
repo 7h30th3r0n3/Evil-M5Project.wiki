@@ -18,7 +18,7 @@ Thanks to hosseios for the video !
 This honeypot operates as a high-interaction system, simulating an available telnet connexion that can be granted with any credentials, meaning it provides an extensive and realistic shell-like environment. Unlike low-interaction honeypots that only simulate limited services, this setup allows an attacker to enter commands and explore the system as if they were using a real terminal. This approach provides valuable insights into attacker behaviors, techniques, and potential vulnerabilities they attempt to exploit.
 
 ## Functionality
-- **Sending Discord alert :** You can configure a Discord webhook to see any interaction in config.txt. Can be used as a canary.
+- **Sending alert :** You can configure a webhook to see any interaction in config.txt. Can be used as a canary. (ex:Discord,Telegram,Webhooksite,SIEM)
 - **Simulated Login System:** The honeypot prompts for a username and password, logging any credentials entered.
 - **Shell Environment:** It interprets a variety of standard Linux commands such as `ls`, `pwd`, `whoami`, `cat`, and network-related commands like `ifconfig`.
 - **Logging & Monitoring:** Every command entered is captured and stored on sdcard.
