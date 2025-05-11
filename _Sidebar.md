@@ -42,4 +42,5 @@
 - [Auto Deauther](Auto-Deauther)
 - [Evil Twin](Evil-Twin)
 - [Mouse Jiggler](Mouse-Jiggler)
+- [Responder](Responder)
 - [Custom Theming](Custom-Theming)
