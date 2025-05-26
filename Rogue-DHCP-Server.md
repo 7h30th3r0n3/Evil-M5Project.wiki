@@ -6,5 +6,5 @@ Set up a Rogue DHCP Server for malicious configuration and DNS redirection.
    - It can be used without DHCP starvation if the DHCP is slow to anwser.
   
 <div align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/NetworkHijacking2.jpg" alt="Network Hijacking Process" width="350"/>
+  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/NetworkHijacking2.jpg" alt="Network Hijacking Process" width="600"/>
 </div>
