@@ -4,5 +4,5 @@ Change IP of DNS spoofing to redirect HTTP requests to a captive portal on local
    - Switch DNS address between emitted WiFi and WiFi Local connection to answer DNS query on the connected network.
   
 <div align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/NetworkHijacking3.jpg" alt="Network Hijacking Process" width="350"/>
+  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/NetworkHijacking3.jpg" alt="Network Hijacking Process" width="600"/>
 </div>
