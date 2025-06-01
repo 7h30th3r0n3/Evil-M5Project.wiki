@@ -184,7 +184,7 @@ And now, wait for the magic to happen...
 
 
 # @Nefast 
-## pictures 
+## Pictures 
 
 Big Thx to @Nefast for STL files and pictures ! 
 
@@ -263,9 +263,16 @@ Big Thx to @Nefast for STL files and pictures !
 
 
 -------
-Big Thx to @hosseios for pictures ! 
+
 
 # @hosseios
-## pictures 
+## Pictures 
+
+Big Thx to @hosseios for pictures ! 
+<p align="center">
+
+  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Hosseios/hosseios-1.jpg" width="400px" />
+  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Hosseios/hosseios-2.jpg" width="400px" />
+</p>
 
 # UNDER CONSTRUCTION
