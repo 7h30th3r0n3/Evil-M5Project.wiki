@@ -43,4 +43,5 @@
 - [Evil Twin](Evil-Twin)
 - [Mouse Jiggler](Mouse-Jiggler)
 - [Responder](Responder)
+- [ESP32 RIG Tutorial](esp32-rig-tutorial)
 - [Custom Theming](Custom-Theming)
