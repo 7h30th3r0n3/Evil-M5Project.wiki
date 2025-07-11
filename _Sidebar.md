@@ -44,6 +44,6 @@
 - [Mouse Jiggler](Mouse-Jiggler)
 - [FileManager](FileManager)
 - [UART Shell](UART-Shell)
-- [SIP](SIP)
+- [SIP toolkit](SIP-toolkit)
 - [ESP32 RIG Tutorial](esp32-rig-tutorial)
 - [Custom Theming](Custom-Theming)
