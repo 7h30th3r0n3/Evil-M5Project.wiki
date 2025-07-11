@@ -3,7 +3,7 @@
   
   # Evil-M5Project Wiki
 
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Core2/blob/main/SD-Card-File/img/startup.jpg" width="300" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/wiki.png" width="300" />
 
 Welcome to the **Evil-M5Project Wiki**, your go-to source for everything you need to know about Evil-M5Project for ethical WiFi network exploration and penetration testing.
 
