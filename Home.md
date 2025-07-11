@@ -18,8 +18,11 @@ Welcome to the **Evil-M5Project Wiki**, your go-to source for everything you nee
 Evil-M5Project is a feature-rich framework designed to aid in understanding network security and identifying vulnerabilities. With its ethical and educational focus, this project is perfect for network administrators, security researchers, and penetration testers and make it a really affordable hardware plateform to learn about WiFi, Bluetooth and networking.
 
 ---
+<div align="center">
 
-Explore the tabs to dive deeper into each topic and unlock the full potential of Evil-M5Project!
+## Explore the tabs to dive deeper into each topic and unlock the full potential of Evil-M5Project!
+
+
 
 ---
 
@@ -95,7 +98,7 @@ Explore the tabs to dive deeper into each topic and unlock the full potential of
     <td><a href="https://s.click.aliexpress.com/e/_oBAJVn3">AliExpress</a></td>
   </tr>
 </table>
-</div>
+
 <h2>📦 Required Extras</h2>
 <ul>
   <li><strong>SD Card</strong> (FAT32, SDHC, max 16Go – 8Go is already enough)</li>
@@ -104,6 +107,9 @@ Explore the tabs to dive deeper into each topic and unlock the full potential of
     <a href="https://s.click.aliexpress.com/e/_oB7Yknf">DIY</a>
   </li>
 </ul>
+
+</div>
+
 ---
 
 ## Join the Community
