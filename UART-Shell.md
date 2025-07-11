@@ -24,6 +24,9 @@
   </ul>
 
   <h2 id="usage">Usage</h2>
+First you need to connect to an equipment with UART using pin : G1/RX // G2/TX // GND.<br>
+Connect the device with cross RX/TX : Cardputer RX go to TX device and Cardputer TX go to RX device.<br><br>
+
   <ol>
     <li>Flash the firmware to your Cardputer.</li>
     <li>Boot the device and open the main menu.</li>
