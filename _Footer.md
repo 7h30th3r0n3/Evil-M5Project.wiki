@@ -42,4 +42,8 @@
 - [Auto Deauther](Auto-Deauther)
 - [Evil Twin](Evil-Twin)
 - [Mouse Jiggler](Mouse-Jiggler)
+- [FileManager](FileManager)
+- [UART Shell](UART-Shell)
+- [SIP toolkit](SIP-toolkit)
+- [ESP32 RIG Tutorial](esp32-rig-tutorial)
 - [Custom Theming](Custom-Theming)
