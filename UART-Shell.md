@@ -5,15 +5,14 @@
 </head>
 <body>
   <h1>UART AutoShell</h1>
-  <p><em>Last updated: 11 July 2025</em></p>
+<p>
+  <strong>UART AutoShell</strong> is a lightweight serial console that lets you
+  interface with any TTL-level device directly from the Cardputer’s built-in
+  keyboard and IPS display. Ideal for debugging or gaining root shell access on
+  embedded targets like routers or IP cameras, it can auto-detect the baudrate
+  or let you pick one manually from a keyboard-driven menu.
+</p>
 
-  <p>
-    <strong>UART AutoShell</strong> is a mini console application for the
-    <a href="https://m5stack.com/products/cardputer">M5Stack Cardputer</a> that lets you
-    monitor and control any TTL-level serial device directly from the Cardputer’s built-in
-    keyboard and IPS display. It automatically detects the target device’s baudrate or lets
-    you pick one manually via a keyboard-navigated menu.
-  </p>
 
   <h2 id="features">Features</h2>
   <ul>
@@ -23,18 +22,6 @@
     <li>Smooth line-by-line scrolling on the 240 × 135 px screen</li>
     <li>One-keystroke exit (<kbd>`</kbd>) back to the main menu</li>
   </ul>
-
-  <h2 id="hardware">Hardware & Library Requirements</h2>
-  <ul>
-    <li>M5Stack Cardputer (ESP32-S3)</li>
-    <li>UART1 on <code>GPIO1</code> (RX) and <code>GPIO2</code> (TX)</li>
-    <li><a href="https://github.com/m5stack/M5Cardputer">M5Cardputer Arduino library</a> ≥ 1.1.0</li>
-  </ul>
-
-  <h2 id="file-structure">File structure</h2>
-  <pre><code>src/
- └── AutoShell.ino   ← this file (see repository)
-</code></pre>
 
   <h2 id="usage">Usage</h2>
   <ol>
@@ -76,4 +63,33 @@
     repositioned. This avoids frame-buffer copies and keeps scrolling smooth.
   </p>
 
+  <h2 id="ressources">Ressources</h2>
+<ul>
+  <li><a href="https://riverloopsecurity.com/blog/2020/01/hw-101-uart/"
+         target="_blank">Hardware Hacking 101 – Getting a root shell via UART (Riverloop Security)</a></li>
+  <li><a href="https://www.instructables.com/How-to-use-serial-console-recovery-for-OpenWRT/"
+         target="_blank">How to Use Serial Console Recovery for OpenWrt (Instructables)</a></li>
+  <li><a href="https://openwrt.org/docs/guide-user/troubleshooting/failsafe_and_factory_reset"
+         target="_blank">Failsafe Mode &amp; Factory Reset (OpenWrt Wiki)</a></li>
+  <li><a href="https://openwrt.org/docs/techref/hardware/port.serial"
+         target="_blank">Serial Console / port.serial (OpenWrt Wiki)</a></li>
+</ul>
+
+<h3>Cameras & IoT</h3>
+<ul>
+  <li><a href="https://medium.com/@horrow49/exploiting-uart-to-gain-shell-access-on-a-security-camera-05592eac627a"
+         target="_blank">Exploiting UART to Gain Shell Access on a Security Camera (Medium)</a></li>
+  <li><a href="https://www.dontpanicblog.co.uk/2025/01/03/shell-access-over-uart/"
+         target="_blank">Shell access over UART – Teardown D-Link DCS-932L (Don’t Panic! blog)</a></li>
+  <li><a href="https://www.cyberark.com/resources/threat-research-blog/accessing-and-dumping-firmware-through-uart"
+         target="_blank">Accessing &amp; Dumping Firmware Through UART (CyberArk Labs)</a></li>
+</ul>
+
+<h3>Videos</h3>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=HWJddAd2T5Q"
+         target="_blank">Finding UART &amp; Getting a Root Shell on a Linux Router</a></li>
+  <li><a href="https://www.youtube.com/watch?v=01mw0oTHwxg"
+         target="_blank">Hacker’s Guide to UART Root Shells (IoT devices)</a></li>
+</ul>
 </html>
