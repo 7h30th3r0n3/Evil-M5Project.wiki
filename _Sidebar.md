@@ -45,6 +45,6 @@
 - [FileManager](FileManager)
 - [UART Shell](UART-Shell)
 - [SIP toolkit](SIP-toolkit)
-- [ESP32 RIG Tutorial](esp32-rig-tutorial)
 - [CCTV toolkit](cctv-toolkit)
+- [ESP32 RIG Tutorial](esp32-rig-tutorial)
 - [Custom Theming](Custom-Theming)
