@@ -46,4 +46,5 @@
 - [UART Shell](UART-Shell)
 - [SIP toolkit](SIP-toolkit)
 - [ESP32 RIG Tutorial](esp32-rig-tutorial)
+- [CCTV toolkit](cctv-toolkit)
 - [Custom Theming](Custom-Theming)
