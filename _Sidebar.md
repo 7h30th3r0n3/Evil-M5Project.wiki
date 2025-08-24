@@ -18,7 +18,7 @@
 - [Sniff Raw Client](Sniff-Raw-Client)
 - [WiFi Channel Visualizer](WiFi-Channel-Visualizer)
 - [Client Sniff And Deauth](Client-Sniff-And-Deauth)
-- [EAPOL/Deauth Detection](EAPOL-Deauth-Detection)
+- [Handshakes/Deauth Detection](EAPOL-Deauth-Detection)
 - [Wall Of Flipper](Wall-Of-Flipper)
 - [Send Tesla Code with RFunit](Send-Tesla-Code-with-RFunit)
 - [SSH Shell](SSH-Shell)
