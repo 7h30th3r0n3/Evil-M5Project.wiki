@@ -1,3 +1,4 @@
+- [Slave](Slave)
 - [Scan WiFi](Scan-WiFi)
 - [Select WiFi](Select-WiFi)
 - [Clone & Details](Clone-&-Details)
