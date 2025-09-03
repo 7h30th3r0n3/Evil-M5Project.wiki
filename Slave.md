@@ -182,10 +182,10 @@
 <ol>
   <li>Deploy one or more ESP32 devices as slaves (static or hopping).</li>
   <li>Each device scans APs or sniffs EAPOL on assigned channels.</li>
-  <li>Wardriving Master aggregates AP data + GPS → CSV (Wigle-compatible).</li>
-  <li>Handshake Master aggregates EAPOL captures → <code>.pcap</code>.</li>
+  <li>Evil-M5Project receive these information or work side by side with it.</li>
 </ol>
-
+  - Wardriving Master aggregates AP data + GPS → CSV (Wigle-compatible).</br>
+  - Handshake Master aggregates EAPOL captures → <code>.pcap</code>.
 <hr>
 
 <h2 id="hardware">Tested Hardware &amp; Requirements</h2>
