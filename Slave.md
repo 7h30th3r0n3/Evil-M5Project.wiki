@@ -184,7 +184,7 @@
   <li>Each device scans APs or sniffs EAPOL on assigned channels.</li>
   <li>Evil-M5Project receive these information or work side by side with it.</li>
 </ol>
-  - Wardriving Master aggregates AP data + GPS → CSV (Wigle-compatible).</br>
+  - Wardriving Master aggregates AP data + GPS → CSV (Wigle-compatible).<br>
   - Handshake Master aggregates EAPOL captures → <code>.pcap</code>.
 <hr>
 
