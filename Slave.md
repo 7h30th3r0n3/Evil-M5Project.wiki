@@ -1,7 +1,7 @@
 <!-- Evil-M5Project Wiki: ESP32 Slaves (Generic & ESP32-C5) -->
 <h1 id="title">ESP32 Slaves — Generic ESP32 & ESP32-C5 (Dual-Band)</h1>
 
-<p>This page consolidates the two READMEs (<em>ESP32 Slave and Standalone</em> and <em>ESP32-C5 — Slave &amp; Stand-Alone</em>) into a single, GitHub-compatible HTML reference for the Evil-M5Project wiki.</p>
+<p>This page consolidates the two READMEs (<em>ESP32 Slave and Standalone</em> and <em>ESP32-C5 — Slave &amp; Stand-Alone</em>)</p>
 
 <hr>
 
