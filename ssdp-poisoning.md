@@ -107,17 +107,6 @@ Camera
 
 <h2>🧠 Internals</h2>
 
-<h3>Core Functions</h3>
-<ul>
-  <li><code>classifyST(st, normalized)</code> → categorizes <code>ST</code> into: <code>SK_All</code>, <code>SK_Root</code>, <code>SK_DevType</code>, <code>SK_UUID</code>, <code>SK_Other</code>.</li>
-  <li><code>loadDeviceNames()</code> → reads <code>SSDPName.txt</code> into a fixed array of <code>NAME_MAX_LEN+1</code> strings (bounded, trimmed).</li>
-  <li><code>prepareDevices()</code> → builds <code>ssdpDeviceCount</code> entries: UUID v4 + type chosen cyclically among <i>enabled</i> types.</li>
-  <li><code>registerScpdRoutesOnce()</code> → sets up <code>/cmr.xml</code>, stubs, and dynamic <code>/desc&lt;N&gt;.xml</code> handler.</li>
-  <li><code>selectTypesUI()</code> → “Select All” + per-type toggle list (cursor <code>&gt;</code> on the left, checkboxes <code>[X]</code>/<code>[ ]</code>).</li>
-  <li><code>updateFakeSSDPUI()</code> → runtime counters and last request info.</li>
-  <li><code>fakeSSDP()</code> → main loop: prompt → prepare → listen → respond until Backspace.</li>
-</ul>
-
 <h3>HTTP/UPnP Endpoints</h3>
 <ul>
   <li><code>/desc&lt;N&gt;.xml</code> (200 OK, <code>text/xml</code>) → a minimal UPnP device description containing:
