@@ -60,7 +60,7 @@ When a device tries to auto-discover a proxy (via <code>wpad.dat</code>), the Ca
   <li>Press <kbd>BACKSPACE</kbd> to exit and return to the menu</li>
 </ol>
 
-<p><em>💡 Tip: Combine with Responder or Rogue DHCP to increase capture chances.</em></p>
+<p><em>💡 Tip: Combine with Rogue DHCP to increase capture chances by sending a 252 option trough DHCP.</em></p>
 
 <hr>
 
