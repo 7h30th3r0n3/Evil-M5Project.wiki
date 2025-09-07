@@ -34,9 +34,14 @@ When a device tries to auto-discover a proxy (via <code>wpad.dat</code>), the Ca
     <tr><th>Path</th><th>Purpose</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>/evil/wpad/wpad.dat</code></td><td>Proxy auto-config script (PAC)</td></tr>
-    <tr><td><code>/evil/ntlm_hashes.txt</code></td><td>Captured NTLMv2 hashes (Hashcat format)</td></tr>
-    <tr><td><code>/evil/credentials.txt</code></td><td>May also store extracted credentials</td></tr>
+    <tr>
+      <td><code>(firmware)</code> <code>wpad.dat</code></td>
+      <td>PAC served directly from hardcoded value</td>
+    </tr>
+    <tr>
+      <td><code>/evil/NTLM/ntlm_hashes.txt</code></td>
+      <td>Captured NTLMv2 hashes (Hashcat-style lines)</td>
+    </tr>
   </tbody>
 </table>
 
