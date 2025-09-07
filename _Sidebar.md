@@ -49,5 +49,6 @@
 - [UART Shell](UART-Shell)
 - [SIP toolkit](SIP-toolkit)
 - [CCTV toolkit](cctv-toolkit)
+- [SSDP poisoning](ssdp-poisoning)
 - [ESP32 RIG Tutorial](esp32-rig-tutorial)
 - [Custom Theming](Custom-Theming)
