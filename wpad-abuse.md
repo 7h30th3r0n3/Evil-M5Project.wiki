@@ -93,6 +93,7 @@ When a device tries to auto-discover a proxy (via <code>wpad.dat</code>), the Ca
   <li>Most effective on Windows with auto proxy enabled</li>
   <li>Some applications can trigger the NTLMv2 authentification (Teams/Outlook/TeamViewer/etc)</li>
   <li>⚠️ Some clients (e.g., Firefox) ignore WPAD by default</li>
+  <li>⚠️ If the client never used NTLMv2 before, it should send a NTLMv2 without user which is uncrackable, these are filtered</li>
 </ul>
 
 <hr>
