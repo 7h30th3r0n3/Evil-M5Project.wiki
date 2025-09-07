@@ -1,7 +1,7 @@
 <div align="center">
   <h1>🛰️SSDP / UPnP Device Poisoning</h1>
   <p>
-    A tool for simulating many UPnP/SSDP devices from Evil.<br/>
+    A tool for simulating many UPnP/SSDP devices from Evil and lead to portal page when a device is poisoned.<br/>
     Responds to <code>M-SEARCH</code> with configurable device types, names, and counts (1–300).<br/>
     Includes on-device UI, selective type picker, and SD-backed friendly names.
   </p>
