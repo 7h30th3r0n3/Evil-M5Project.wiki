@@ -44,6 +44,7 @@
 - [Evil Twin](Evil-Twin)
 - [Mouse Jiggler](Mouse-Jiggler)
 - [Responder](responder)
+- [WPAD Abuse](wpad-abuse)
 - [FileManager](FileManager)
 - [UART Shell](UART-Shell)
 - [SIP toolkit](SIP-toolkit)
