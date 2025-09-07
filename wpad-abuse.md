@@ -91,6 +91,7 @@ When a device tries to auto-discover a proxy (via <code>wpad.dat</code>), the Ca
 <ul>
   <li>Works best in <strong>AP mode</strong> with DNS hijack</li>
   <li>Most effective on Windows with auto proxy enabled</li>
+  <li>Some applications can trigger the NTLMv2 authentification (Teams/Outlook/TeamViewer/etc)</li>
   <li>⚠️ Some clients (e.g., Firefox) ignore WPAD by default</li>
 </ul>
 
