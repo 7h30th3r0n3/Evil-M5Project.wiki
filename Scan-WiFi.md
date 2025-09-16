@@ -1,2 +1,4 @@
-List Wifi network around you. 
-Select one to make more action on it, like deauth or connect to network.
+List Wifi network around you. <br><br>
+🔒 If the network is protected by a password.<br>
+Visual RSSI match value.<br>
+Channel used by the AP.<br>
