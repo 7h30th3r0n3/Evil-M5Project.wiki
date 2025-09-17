@@ -2,7 +2,7 @@
   <h1>📡 Probe Attack</h1>
   <p>
     Send randomized or custom-crafted Wi-Fi probe requests to confuse sniffers, bait karma auto attack, or test probe-handling behavior.<br/>
-    Uses SD-backed <code>probes.txt</code> in config folder or custom <code>config.txt</code> entries for flexible control.
+    Uses SD custom <code>config.txt</code> entries for flexible control.
   </p>
 
 <hr/>
