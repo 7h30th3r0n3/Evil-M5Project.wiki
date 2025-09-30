@@ -2,6 +2,10 @@
 
 📡 A decentralized, infrastructure-less IRC-style chat system built for M5Stack Cardputer and ESP32 devices using ESP-NOW. Fully local, low-power, and mesh-friendly.
 
+<div align="center">
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/EvilChatMesh.jpg" width="600" />
+</div>
+
 ---
 
 ## ✅ Prerequisites
