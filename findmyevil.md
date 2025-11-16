@@ -4,7 +4,7 @@
     A multi‑tag Apple Find My (OpenHaystack) advertiser.<br/>
     Broadcasts valid or lab‑generated <b>FindMy advert keys</b> with realistic Apple Manufacturer Data,<br/>
     rotating MAC addresses, SD‑stored keys, dynamic intervals, and multi‑slot tag cycling.<br/>
-    Fully compatible with <code>OpenHaystack</code>, <code>FindMy</code> (biemster), and Apple’s offline finding protocol.
+    Fully compatible with <code>OpenHaystack</code>, <code>FindMy</code> (biemster), and Apple’s offline finding protocol.<br/><br/>
     Can be used standalone on any esp32.
   </p>
 
