@@ -69,18 +69,6 @@
       <tr><td><b>Enter</b></td><td>Exit</td></tr>
     </table>
   </li>
-
-  <li><b>Detail Screen</b>
-    <ul>
-      <li>MAC</li>
-      <li>RSSI</li>
-      <li>Trend</li>
-      <li>Distance (meters)</li>
-      <li>Name (trimmed)</li>
-      <li>UUID (trimmed)</li>
-      <li><b>Backspace</b> → return</li>
-    </ul>
-  </li>
 </ol>
 
 <hr/>
