@@ -51,4 +51,7 @@
 - [SIP toolkit](SIP-toolkit)
 - [CCTV toolkit](cctv-toolkit)
 - [SSDP poisoning](ssdp-poisoning)
+- [BLENameFlood](blenameflood)
+- [Wall Of Airtag](wallofairtag)
+- [FindMyEvil](findmyevil)
 - [Custom Theming](Custom-Theming)
