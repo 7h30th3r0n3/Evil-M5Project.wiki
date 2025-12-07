@@ -54,4 +54,6 @@
 - [BLENameFlood](blenameflood)
 - [Wall Of Airtag](wallofairtag)
 - [FindMyEvil](findmyevil)
+- [UPnP Mapping](upnpmapping)
+- [UPnP NAT](upnpnat)
 - [Custom Theming](Custom-Theming)
