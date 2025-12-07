@@ -115,6 +115,6 @@ WAN IP: 203.0.113.7
 <h2>⚖️ Disclaimer</h2>
 <p>
 Use strictly for authorized network audits and red team assessments.<br/>
-This module relies on UPnP-enabled routers; hardened or filtered gateways will block mapping attempts.<br/>
-Use responsibly — automated exposure can significantly increase network attack surface.
+This module relies on UPnP-enabled routers, hardened or filtered gateways will block mapping attempts or demand that not provided by original host.<br/>
+Use responsibly automated exposure can significantly increase network attack surface.
 </p>
