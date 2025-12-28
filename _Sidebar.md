@@ -56,5 +56,5 @@
 - [FindMyEvil](findmyevil)
 - [UPnP Mapping](upnpmapping)
 - [UPnP NAT](upnpnat)
-- [LDAPDump](LDAPDump)
+- [LDAPDump](ldapdump)
 - [Custom Theming](Custom-Theming)
