@@ -30,6 +30,7 @@
 - Change via: `config.txt`
 
 ---
+<div align="center">
 
 ## 🧭 Menu
 
