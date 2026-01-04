@@ -27,7 +27,7 @@
 
 - **User:** `evil`
 - **Password:** `7h30th3r0n3`
-- Change via: `config.txt` with webpassword=
+- Change via: `config.txt` with `webpassword=`
 
 ---
 <div align="center">
