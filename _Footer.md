@@ -4,6 +4,7 @@
 - [Select WiFi](Select-WiFi)
 - [Clone & Details](Clone-&-Details)
 - [Captive Portal Management](Captive-Portal-Management)
+- [Admin WebUI](adminwebui)
 - [Check Credential](Check-Credential)
 - [Probes Attack](Probe-Attack)
 - [Sniffing Probes](Sniffing-Probes)
