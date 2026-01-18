@@ -58,4 +58,6 @@
 - [UPnP Mapping](upnpmapping)
 - [UPnP NAT](upnpnat)
 - [LDAPDump](ldapdump)
+- [IMSI Catcher](imsicatcher)
+- [Open Wifi Checker](openwifichecker)
 - [Settings](Settings)
