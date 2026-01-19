@@ -21,7 +21,7 @@ This is a <strong>passive monitor</strong>: it does not associate to APs, does n
 </p>
 
 <hr/>
-
+<div align="center">
 <h2>🚀 Workflow</h2>
 <pre>
 Wi-Fi Channel(s)
@@ -41,7 +41,7 @@ Wi-Fi Channel(s)
       ▼
 [5] Live Dashboard + SD Log (unique only)
 </pre>
-
+</div>
 <hr/>
 
 <h2>🧪 What you can observe</h2>
