@@ -23,7 +23,7 @@ For OPEN networks, the Cardputer can temporarily connect and run a lightweight c
 </p>
 
 <hr/>
-
+<div align="center">
 <h2>🚀 Workflow</h2>
 <pre>
 Nearby Wi-Fi Networks
@@ -46,7 +46,7 @@ Nearby Wi-Fi Networks
         ▼
 [5] Live Dashboard UI + Optional Beep on new OPEN+INTERNET
 </pre>
-
+</div>
 <hr/>
 
 <h2>🎨 UI & Color Meaning</h2>
