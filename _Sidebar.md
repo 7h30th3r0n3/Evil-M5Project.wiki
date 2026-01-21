@@ -1,3 +1,4 @@
+- [Installation](Installation)
 - [Slave](Slave)
 - [ESP32 RIG Tutorial](esp32-rig-tutorial)
 - [Scan WiFi](Scan-WiFi)
