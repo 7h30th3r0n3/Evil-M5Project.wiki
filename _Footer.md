@@ -1,3 +1,4 @@
+- [Installation](Installation)
 - [Slave](Slave)
 - [ESP32 RIG Tutorial](esp32-rig-tutorial)
 - [Scan WiFi](Scan-WiFi)
@@ -63,4 +64,5 @@
 - [LDAPDump](ldapdump)
 - [IMSI Catcher](imsicatcher)
 - [Open Wifi Checker](openwifichecker)
+- [ciw zeroclick](ciwzeroclick)
 - [Settings](Settings)
