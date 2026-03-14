@@ -64,5 +64,5 @@
 - [LDAPDump](ldapdump)
 - [IMSI Catcher](imsicatcher)
 - [Open Wifi Checker](openwifichecker)
-- [ciw zeroclick](ciwzeroclick)
+- [CIW ZeroClick](ciwzeroclick)
 - [Settings](Settings)
