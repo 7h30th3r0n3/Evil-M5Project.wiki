@@ -213,6 +213,28 @@ Otherwise, <strong>space errors may occur</strong>.
 
 <hr>
 
+<hr>
+
+<h3>⌨️ Compile with arduino-cli</h3>
+
+<p>If you prefer the command line over the Arduino IDE:</p>
+
+<pre><code># Install M5Stack core if not already done
+arduino-cli core install m5stack:esp32
+
+# Compile
+arduino-cli compile --fqbn m5stack:esp32:m5stack_cardputer \
+  --build-property "build.partitions=huge_app" \
+  --build-property "upload.maximum_size=3145728" \
+  Evil-Cardputer-v1-5-4.ino
+
+# Flash (replace COMXX with your port)
+arduino-cli upload --fqbn m5stack:esp32:m5stack_cardputer --port COMXX \
+  Evil-Cardputer-v1-5-4.ino
+</code></pre>
+
+<p>Find your port with <code>arduino-cli board list</code>.</p>
+
 <p>
 First time using Arduino IDE or something not working correctly?<br>
 Check the video section or ask for help on the Discord!
