@@ -1,8 +1,8 @@
 # TagTinker ESL
 
-TagTinker is a built-in tool for controlling **Pricer Electronic Shelf Labels (ESL)** via infrared. It allows sending images, text, LED commands, and broadcasts to SmartTAG displays using the IR LED on the Cardputer (GPIO 44).
+TagTinker is a built-in tool for controlling **Electronic Shelf Labels (ESL)** via infrared. It allows sending images, text, LED commands, and broadcasts to SmartTAG displays using the IR LED on the Cardputer (GPIO 44).
 
-Based on the Pricer ESL protocol research by [furrtek (PrecIR)](https://github.com/furrtek).
+Based on ESL protocol research by [furrtek (PrecIR)](https://github.com/furrtek).
 
 ## Features
 
@@ -15,7 +15,7 @@ Based on the Pricer ESL protocol research by [furrtek (PrecIR)](https://github.c
 - **Pre-packed 1-bit format**: Memory-optimized rendering for tags up to 648x480 on devices without PSRAM
 - **Web UI**: Full-featured web interface at `http://192.168.4.1/tt` when AP is active
 - **Serial commands**: Complete control via serial terminal
-- **NFC decoder**: Convert Pricer NFC tag URLs to barcodes
+- **NFC decoder**: Convert ESL NFC tag URLs to barcodes
 - **Tag profiles**: Automatic detection of 40+ tag models with correct resolution and color mode
 
 ## Accessing TagTinker
@@ -60,7 +60,7 @@ tag help               show all commands
 
 ## Tag Barcode Format
 
-Pricer barcodes are 17 characters: `N4124194252913397`
+ESL barcodes are 17 characters: `N4124194252913397`
 
 - Position 0: Letter prefix (encodes first 2 digits)
 - Positions 1-11: PLID (Physical Label ID) encoding
