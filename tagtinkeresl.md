@@ -2,7 +2,7 @@
 
 TagTinker is a built-in tool for controlling **Electronic Shelf Labels (ESL)** via infrared. It allows sending images, text, LED commands, and broadcasts to SmartTAG displays using the IR LED on the Cardputer (GPIO 44).
 
-Based on ESL protocol research by [furrtek](https://github.com/furrtek) ([PrecIR](https://github.com/furrtek/PrecIR) | [Blog](https://furrtek.free.fr/index.php/category/esl/)).
+Based on ESL protocol research by [furrtek](https://github.com/furrtek) ([PrecIR](https://github.com/furrtek/PrecIR) | [Blog](https://www.furrtek.org/?a=esl)).
 
 ## Features
 
