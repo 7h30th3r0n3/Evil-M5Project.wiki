@@ -130,3 +130,18 @@ Accessible via Web UI (`/tt/api/settings`) or serial:
 - **Carrier frequency**: ~1.25 MHz (generated via LEDC PWM)
 - **Range**: 1-3 meters line-of-sight, depending on tag sensitivity
 - **Timing**: Uses `portDISABLE_INTERRUPTS` for precise bit-bang timing (ESP32-S3 dual-core allows this safely)
+
+<hr/>
+<h2>❓ FAQ</h2>
+
+<h3>❔ What IR pin and carrier frequency are used?</h3>
+<p>GPIO 44 (built-in IR LED on Cardputer). The carrier is generated via LEDC PWM at 1,250,000 Hz (1.25 MHz) with 1-bit resolution on LEDC channel 7.</p>
+
+<h3>❔ How many tag models are supported?</h3>
+<p>45 tag profiles are defined in the firmware, covering SmartTag HD S/M/L/T/HD110/HD150/HD200 in Mono, Red and Yellow variants, plus DM and Continuum segment models.</p>
+
+<h3>❔ Is PP16 always better than PP4?</h3>
+<p>PP16 is 4x faster (2 symbols per byte instead of 4) but is only used for image and text data frames. Broadcasts and LED commands always use PP4 for compatibility. PP16 requires a <code>[00 00 00 40]</code> preamble prepended to each frame.</p>
+
+<h3>❔ What are the compression options?</h3>
+<p>Three modes: Auto (use RLE if it produces a smaller payload than raw), Raw (no compression), and RLE (force Run-Length Encoding). Auto is the default. RLE typically saves 50-95% on text and simple graphics.</p>

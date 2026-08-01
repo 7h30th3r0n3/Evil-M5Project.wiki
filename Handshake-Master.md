@@ -110,3 +110,15 @@ You could add a esp32-C5 to have all the 2.4/5.8Ghz band !
 <p>
 Do not use on networks without explicit permission. The authors and maintainers are not responsible for misuse or damage.
 </p>
+
+<hr/>
+<h2>❓ FAQ</h2>
+
+<h3>❔ What file format is used for captures?</h3>
+<p>Standard PCAP format (magic number <code>0xa1b2c3d4</code>, version 2.4). Files are saved to <code>/evil/handshakes/</code> on the SD card and are compatible with Wireshark, hashcat, and aircrack-ng.</p>
+
+<h3>❔ What counts as a valid handshake?</h3>
+<p>The firmware captures EAPOL frames (4-way handshake) and PMKID. Check Handshakes can validate captured files and show the status (OK* for PMKID, OK for 4-way, NO for incomplete).</p>
+
+<h3>❔ Can I crack the handshake on the Cardputer?</h3>
+<p>Yes, using the Aircrack menu item. It uses a dictionary attack from <code>/evil/wpa_wordlist.txt</code> on the SD card. Speed is about 14 passwords/second with the dual-core SHA1 engine. For faster cracking, use hashcat on a PC.</p>

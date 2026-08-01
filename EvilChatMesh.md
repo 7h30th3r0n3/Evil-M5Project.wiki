@@ -83,3 +83,12 @@ https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/slave/EvilChatMesh-Relay
 Power on your Cardputer fleet, spread your ESP32 relays around, and enjoy a fully offline, local, decentralized chat system.
 
 No Wi-Fi required. No internet. Just pure ESP-NOW mesh magic ⚡️
+
+<hr/>
+<h2>❓ FAQ</h2>
+
+<h3>❔ What technology does EvilChatMesh use?</h3>
+<p>ESP-NOW for peer-to-peer communication. No WiFi AP or internet connection is needed. Messages are broadcast and relayed by other ESP32 devices running the EvilChatMesh-Relay firmware.</p>
+
+<h3>❔ How can I extend the range?</h3>
+<p>Flash the <code>EvilChatMesh-Relay.ino</code> on additional ESP32 devices. Each relay receives messages via ESP-NOW and rebroadcasts them. Messages are deduplicated using seen IDs so they don't loop.</p>

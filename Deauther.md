@@ -108,3 +108,12 @@ Performing this on networks you do not own or manage is illegal.
 <p>
 Do not use on networks without explicit permission. The authors and maintainers are not responsible for misuse or damage.
 </p>
+
+<hr/>
+<h2>❓ FAQ</h2>
+
+<h3>❔ Does the deauther work on 5 GHz?</h3>
+<p>No. The ESP32-S3 in the Cardputer only supports 2.4 GHz. For 5 GHz deauthentication, use an ESP32-C5 slave connected via the ESP32-C5 Serial Toolkit menu item.</p>
+
+<h3>❔ Is deauthentication detectable?</h3>
+<p>Yes. Deauth frames are unencrypted 802.11 management frames. WIDS/WIPS systems and some modern routers can detect and log deauth floods. Protected Management Frames (802.11w/PMF) on WPA3 networks make deauth attacks ineffective.</p>

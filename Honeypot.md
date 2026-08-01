@@ -58,3 +58,12 @@ The honeypot supports numerous commands to enhance realism, including but not li
 
 ## Purpose & Security Implications
 The goal of this honeypot is to gather intelligence on unauthorized access attempts. It provides security professionals with valuable data on attacker behavior, allowing for improved security measures and threat detection. However, it should be deployed in a controlled environment and monitored to prevent unintended risks.
+
+<hr/>
+<h2>❓ FAQ</h2>
+
+<h3>❔ What protocol does the honeypot emulate?</h3>
+<p>A fake Telnet service on port 23. It accepts connections, logs commands entered by the attacker, and displays them on screen in real-time.</p>
+
+<h3>❔ Can alerts be sent to Discord?</h3>
+<p>Yes. Set the <code>discordWebhookURL</code> variable in the firmware settings. When a client connects and enters commands, the honeypot sends a webhook with the client IP and the command. The Cardputer must be connected to a network with internet access for this to work.</p>

@@ -151,3 +151,18 @@ Spread beacons around the area to cover more angles. Each beacon creates an inde
 - **Sensitivity**: use +/- keys to find the right level for your environment
 - **Distance**: too close (<1m) = oversaturated, too far (>5m) = weak signal
 - **Breathing detection**: subject must be still, 1-3m from the beacon link
+
+<hr/>
+<h2>❓ FAQ</h2>
+
+<h3>❔ How many frames are needed for calibration?</h3>
+<p>200 frames (defined as <code>CSI_CAL_FRAMES</code>). At 100Hz from a beacon, calibration takes about 2 seconds. Stay still during this phase so the baseline reflects an empty room.</p>
+
+<h3>❔ Which subcarriers are used for detection?</h3>
+<p>12 out of 64 OFDM subcarriers are selected: <code>{12, 14, 16, 18, 20, 24, 28, 36, 40, 44, 48, 52}</code>. These are stable, non-adjacent subcarriers with guard bands and DC subcarrier excluded. This is the ESPectre NBVI default set.</p>
+
+<h3>❔ What is the valid BPM range for breathing detection?</h3>
+<p>6 to 30 BPM. Values outside this range are discarded as invalid. The bandpass filter isolates 0.1-0.5 Hz (matching normal human respiratory rate). The subject must remain still for at least 5 seconds for detection to activate.</p>
+
+<h3>❔ Does CSI work through walls?</h3>
+<p>WiFi signals pass through most walls, so CSI can detect presence in adjacent rooms. However, signal attenuation through walls reduces sensitivity. Best results are achieved with line-of-sight between beacon and Cardputer at 2-5 meters.</p>

@@ -51,3 +51,12 @@ A simple responder like, that answers NBNS/LLMNR and SMB discovery requests, cap
 > **Disclaimer:**  
 > For authorized security testing only. Use on networks you own or have permission to assess. Unauthorized use is prohibited.
 
+
+<hr/>
+<h2>❓ FAQ</h2>
+
+<h3>❔ What protocols does the responder capture?</h3>
+<p>LLMNR (port 5355) and NBNS/NBT-NS (port 137). When a device on the network queries a name that doesn't resolve via DNS, the responder answers and captures NTLMv2 authentication hashes.</p>
+
+<h3>❔ Where are captured hashes stored?</h3>
+<p>Hashes are saved to <code>/evil/NTLM/ntlm_hashes.txt</code> on the SD card. The format is compatible with hashcat (mode 5600) for offline cracking. You can also crack them directly on the Cardputer via the Crack NTLMv2 menu item.</p>
