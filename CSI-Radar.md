@@ -113,19 +113,41 @@ Oscilloscope-style display on the Cardputer's 240x135 screen:
 | `R` | Recalibrate baseline |
 | `Backspace` | Exit to menu |
 
-## Placement Tips
+## Placement
+
+### Single Beacon
 
 ```
-[CSI-Beacon] ←— 2-5m —→ [Cardputer]
-              ↑
-        person here
-              ↓
-         detection zone
+                    2-5 meters
+   [Beacon] ======================== [Cardputer]
+               |  detection  |
+               |    zone     |
+               |  _ _ _ _ _  |
+               | |  person | |
+               | |_ _ _ _ _| |
 ```
 
-- Place beacon and Cardputer **2-5 meters apart**
-- The detection zone is the area **between** the two devices
-- Height: table level works best (not on the floor)
-- Avoid metal obstacles directly between devices
-- **Calibrate with empty room** (don't move during "CALIBRATING")
-- Adjust sensitivity with +/- until false positives stop
+Place the beacon and Cardputer facing each other, 2-5 meters apart. The detection zone is the space between them. A person walking through or standing in this zone disturbs the WiFi signal.
+
+### Multi Beacon (2+)
+
+```
+              [Beacon 1]
+                  |
+                  |
+   [Beacon 2] ----.---- [Cardputer]
+                  |
+                  |
+              [Beacon 3]
+```
+
+Spread beacons around the area to cover more angles. Each beacon creates an independent detection link with the Cardputer.
+
+### Tips
+
+- **Height**: table level (~80cm), not on the floor
+- **Line of sight**: avoid large metal objects directly between devices
+- **Calibration**: leave the room or stay still during "CALIBRATING" (~2s)
+- **Sensitivity**: use +/- keys to find the right level for your environment
+- **Distance**: too close (<1m) = oversaturated, too far (>5m) = weak signal
+- **Breathing detection**: subject must be still, 1-3m from the beacon link
