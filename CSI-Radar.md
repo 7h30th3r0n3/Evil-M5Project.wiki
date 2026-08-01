@@ -29,7 +29,7 @@ Uses **ESP-NOW** to receive packets from multiple CSI-Beacon devices simultaneou
 ## CSI-Beacon Firmware
 
 A standalone firmware for any ESP32 (C3, C6, S3, classic). Located at:
-`Documents/Arduino/CSI-Beacon/CSI-Beacon/CSI-Beacon.ino`
+Available in the [CSI-Beacon repository](https://github.com/7h30th3r0n3/Evil-M5Project/tree/main/CSI-Beacon) or in the `CSI-Beacon/` folder of the project.
 
 ### Flashing
 
