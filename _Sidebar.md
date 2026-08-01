@@ -66,4 +66,6 @@
 - [Open Wifi Checker](openwifichecker)
 - [CIW ZeroClick](ciwzeroclick)
 - [TagTinker ESL](tagtinkeresl)
+- [CSI Radar](CSI-Radar)
 - [Settings](Settings)
+- [Customing Theming](Customing-Theming)
