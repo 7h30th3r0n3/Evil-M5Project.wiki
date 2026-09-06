@@ -5,7 +5,7 @@
     Detect, track, bond, and navigate toward nearby Totem and Evil-Cardputer peers.
   </p>
   <p>
-    Research and testing by <a href="https://github.com/dagnazty"><b>dagnazty</b></a>.
+    Research and testing with <a href="https://github.com/dagnazty"><b>dagnazty</b></a>.
   </p>
 
 <hr/>
