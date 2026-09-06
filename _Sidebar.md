@@ -67,5 +67,8 @@
 - [CIW ZeroClick](ciwzeroclick)
 - [TagTinker ESL](tagtinkeresl)
 - [CSI Radar](CSI-Radar)
+- [Totem Compass](Totem-Compass)
+- [Cap Sub-GHz](Cap-Sub-GHz)
+- [Cap NFC](Cap-NFC)
 - [Settings](Settings)
 - [Customing Theming](Customing-Theming)
