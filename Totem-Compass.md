@@ -11,7 +11,7 @@
 <hr/>
 <h2>🚀 Workflow</h2>
 <pre>
-ESP-NOW LR (LoRa 250K, channel 6)
+ESP-NOW LR (WiFi Long Range, channel 6)
          │
          ▼
 [1] Scanner → detect peers, RSSI, distance, bearing
@@ -31,7 +31,7 @@ ESP-NOW LR (LoRa 250K, channel 6)
 
 <h2>🎯 How It Works</h2>
 <p>
-Totem Compass creates an <b>ESP-NOW Long Range</b> mesh network between Cardputer devices and Totem Compass wearables. Each device broadcasts its GPS position, name, and status over a dedicated LoRa 250K channel.<br/><br/>
+Totem Compass creates an <b>ESP-NOW Long Range</b> mesh network between Cardputer devices and Totem Compass wearables. Each device broadcasts its GPS position, name, and status over WiFi Long Range (ESP-NOW LR) on a dedicated channel.<br/><br/>
 The Cardputer acts as a <b>scanner</b>: it listens for nearby peers, shows their distance and direction, and can even display a <b>real-time compass arrow</b> pointing toward any tracked peer. This makes it easy to physically locate friends, teammates, or devices in the field.<br/><br/>
 With the <b>DemiGod Controller</b>, you can remotely interact with Totem wearables: flash their LEDs to find them, change their colour, or send power commands. The <b>Pair Manager</b> lets you bond with specific peers so they stay tracked across reboots.
 </p>
@@ -40,7 +40,7 @@ With the <b>DemiGod Controller</b>, you can remotely interact with Totem wearabl
 
 <h2>🛒 Required Hardware</h2>
 <p>
-This module requires the <b>Cap GNSS/LoRa</b> HAT for GPS positioning and long-range mesh communication:
+This module requires the <b>Cap GNSS</b> HAT for GPS positioning (the ATGM336H provides coordinates for distance/bearing/compass):
 </p>
 <p>
 👉 <a href="https://shop.m5stack.com/products/cap-lora-1262-for-cardputer-adv-sx1262-atgm336h?ref=7h30th3r0n3" target="_blank"><b>Cap LoRa 1262 for Cardputer ADV (SX1262 + ATGM336H)</b></a>
@@ -180,7 +180,7 @@ n=calibrate(North) BACK=info
 <h2>📡 Technical Details</h2>
 <table>
   <tr><th>Parameter</th><th>Value</th></tr>
-  <tr><td>Protocol</td><td>ESP-NOW Long Range (<code>WIFI_PHY_RATE_LORA_250K</code>)</td></tr>
+  <tr><td>Protocol</td><td>ESP-NOW Long Range — WiFi LR PHY (<code>WIFI_PHY_RATE_LORA_250K</code>, not actual LoRa)</td></tr>
   <tr><td>Wi-Fi channel</td><td>6</td></tr>
   <tr><td>Max peers</td><td>32</td></tr>
   <tr><td>Peer timeout</td><td>60 seconds</td></tr>
@@ -218,12 +218,12 @@ The Cardputer ADV has a <b>gyroscope (IMU)</b> but no magnetometer. You calibrat
 
 <h3><b>What is the range of ESP-NOW LR?</b></h3>
 <p>
-ESP-NOW Long Range (LoRa 250K) typically reaches <b>200-500 meters</b> in open areas, depending on antenna quality and environment. In urban environments with obstacles, expect 50-150 meters. The mesh relay feature (max 5 hops) extends effective range.
+ESP-NOW Long Range (WiFi LR) typically reaches <b>200-500 meters</b> in open areas, depending on antenna quality and environment. In urban environments with obstacles, expect 50-150 meters. The mesh relay feature (max 5 hops) extends effective range.
 </p>
 
 <h3><b>Can I use this with regular Cardputer (not ADV)?</b></h3>
 <p>
-Yes, but without IMU for compass heading calibration. The compass will rely on GPS course only (you must be moving). You also need the <b>Cap GNSS/LoRa HAT</b> for GPS and ESP-NOW LR.
+Yes, but without IMU for compass heading calibration. The compass will rely on GPS course only (you must be moving). You also need the <b>Cap GNSS HAT</b> for GPS. ESP-NOW LR uses the ESP32-S3 built-in WiFi radio, no extra hardware needed for the radio part.
 </p>
 
 <h3><b>What are the 6 DemiGod LED colours?</b></h3>
