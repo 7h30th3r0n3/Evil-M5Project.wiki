@@ -4,10 +4,11 @@
     ESP-NOW Long Range mesh scanner for <strong>Totem Compass</strong> devices.<br/>
     Detect, track, bond, and navigate toward nearby Totem and Evil-Cardputer peers.
   </p>
-</div>
+  <p>
+    Research and testing by <a href="https://github.com/dagnazty"><b>dagnazty</b></a>.
+  </p>
 
 <hr/>
-
 <h2>🚀 Workflow</h2>
 <pre>
 ESP-NOW LR (LoRa 250K, channel 6)
@@ -24,147 +25,154 @@ ESP-NOW LR (LoRa 250K, channel 6)
          ▼
 [4] DemiGod → remote control (find, colour, power)
 </pre>
+</div>
+
+<hr/>
+
+<h2>🎯 How It Works</h2>
+<p>
+Totem Compass creates an <b>ESP-NOW Long Range</b> mesh network between Cardputer devices and Totem Compass wearables. Each device broadcasts its GPS position, name, and status over a dedicated LoRa 250K channel.<br/><br/>
+The Cardputer acts as a <b>scanner</b>: it listens for nearby peers, shows their distance and direction, and can even display a <b>real-time compass arrow</b> pointing toward any tracked peer. This makes it easy to physically locate friends, teammates, or devices in the field.<br/><br/>
+With the <b>DemiGod Controller</b>, you can remotely interact with Totem wearables: flash their LEDs to find them, change their colour, or send power commands. The <b>Pair Manager</b> lets you bond with specific peers so they stay tracked across reboots.
+</p>
+
+<hr/>
+
+<h2>🛒 Required Hardware</h2>
+<p>
+This module requires the <b>Cap GNSS/LoRa</b> HAT for GPS positioning and long-range mesh communication:
+</p>
+<p>
+👉 <a href="https://shop.m5stack.com/products/cap-lora-1262-for-cardputer-adv-sx1262-atgm336h?ref=7h30th3r0n3" target="_blank"><b>Cap LoRa 1262 for Cardputer ADV (SX1262 + ATGM336H)</b></a>
+</p>
+<p>
+The Compass feature additionally benefits from the <b>IMU</b> (available on Cardputer ADV) for real-time heading tracking without moving.
+</p>
 
 <hr/>
 
 <h2>📦 Modules</h2>
 
 <h3>1) Scanner</h3>
+<p>The main view — a live list of all detected Totem and Evil-Cardputer peers in range.</p>
 <ul>
-  <li>Live list of detected Totem/Cardputer peers.</li>
-  <li>Per peer: last 3 bytes of MAC, RSSI (dBm), name.</li>
-  <li>If local GPS is valid: distance (meters or km) + cardinal direction (e.g. <code>230m NE</code>).</li>
-  <li>Bonded peers shown in green, SOS peers in red.</li>
-  <li>Selected peer highlighted with navy background / green text.</li>
-  <li>Header bar: state (idle/PAIR./PAIR&gt;/GRP), active peer count, GPS indicator, SOS indicator.</li>
-  <li>Stats row: rx/bonds/pairRx/relayed counts.</li>
-  <li>Press <code>Enter</code> on a peer to open its Info page.</li>
+  <li>Shows per peer: last 3 bytes of MAC, RSSI (dBm), name</li>
+  <li>If GPS is available: distance (meters or km) + cardinal direction (e.g. <code>230m NE</code>)</li>
+  <li>Bonded peers highlighted in green, SOS peers in red</li>
+  <li>Header bar shows: state (idle/PAIR./PAIR&gt;/GRP), active peer count, GPS indicator, SOS status</li>
+  <li>Press <code>Enter</code> on a peer to open its detailed Info page</li>
 </ul>
 
 <h3>2) Compass (Need GPS)</h3>
+<p>A visual compass that points toward a tracked peer. Requires a GPS fix on both your device and the target peer.</p>
 <ul>
-  <li>Requires GNSS Cap HAT with valid GPS fix on both local device and target peer.</li>
-  <li>Visual compass circle (radius 38px) with cardinal points (N/S/E/W).</li>
-  <li>Green arrow (filled triangle) pointing toward tracked peer relative to device heading.</li>
-  <li>Shows distance and bearing text (e.g. <code>1.5km SW 225°</code>).</li>
-  <li><strong>IMU heading</strong> (Cardputer ADV): gyroscope Z-axis integration. Press <code>n</code> while facing North to calibrate. Arrow updates in real time as you turn.</li>
-  <li><strong>GPS heading fallback</strong>: derived from GPS course when speed &gt; 3 km/h.</li>
-  <li><strong>No heading</strong>: if neither IMU nor GPS heading available, arrow shows absolute bearing (North-referenced).</li>
-  <li>Heading source shown on screen: <code>IMU:xxx</code>, <code>GPS:xxx</code>, <code>IMU: press N=calib</code>, or <code>No IMU - move for GPS hdg</code>.</li>
-  <li>Access: Scanner → select peer → <code>Enter</code> (Info page) → <code>c</code> (Compass page).</li>
+  <li><b>Visual compass circle</b> with cardinal points (N/S/E/W) and a green arrow pointing toward the tracked peer</li>
+  <li>Distance and bearing displayed as text (e.g. <code>1.5km SW 225°</code>)</li>
+  <li><b>IMU heading</b> (Cardputer ADV only): press <code>n</code> while facing North to calibrate. The gyroscope tracks your rotation in real time — the arrow updates as you turn</li>
+  <li><b>GPS heading fallback</b>: when no IMU is available, heading is derived from GPS course (requires moving at &gt; 3 km/h)</li>
+  <li><b>No heading source</b>: if neither IMU nor GPS heading is available, the arrow shows absolute bearing (North-referenced)</li>
+  <li>Heading source indicator on screen: <code>IMU:xxx</code>, <code>GPS:xxx</code>, <code>IMU: press N=calib</code>, or <code>No IMU - move for GPS hdg</code></li>
 </ul>
+<p>
+<b>Access path:</b> Scanner → select peer → <code>Enter</code> (Info page) → <code>c</code> (Compass page)
+</p>
 
 <h3>3) Spoofer</h3>
+<p>Broadcasts a fake GPS position on the mesh for testing purposes.</p>
 <ul>
-  <li>Broadcast a fake GPS position on the mesh.</li>
-  <li>Prompts for latitude (default 48.8566) and longitude (default 2.3522) via keyboard input.</li>
-  <li>Accepted characters: <code>-0123456789.</code></li>
-  <li>Enters scanner mode but transmits spoofed coordinates instead of real GPS.</li>
+  <li>Prompts for latitude (default 48.8566) and longitude (default 2.3522) via keyboard</li>
+  <li>After input, enters scanner mode but transmits spoofed coordinates instead of real GPS</li>
+  <li>Useful for testing distance/bearing calculations or simulating presence at a location</li>
 </ul>
 
 <h3>4) DemiGod Controller</h3>
+<p>Remote control Totem wearable devices on the mesh.</p>
 <ul>
-  <li>Remote control Totem devices on the mesh.</li>
-  <li>Target a single peer (<code>;</code>/<code>.</code> to select) or broadcast to ALL (<code>t</code> to toggle).</li>
-  <li><strong>Find</strong> (<code>f</code>): flash target LEDs for 15 seconds.</li>
-  <li><strong>Colour</strong> (<code>c</code>): cycle through 6 LED colours (orange, green, blue, white, magenta, yellow).</li>
-  <li><strong>Power OFF</strong> (<code>o</code>): double-press within 5 seconds to confirm.</li>
-  <li><strong>Reboot</strong> (<code>r</code>): double-press within 5 seconds to confirm.</li>
+  <li>Target a single peer (<code>;</code>/<code>.</code> to select) or broadcast to ALL (<code>t</code>)</li>
+  <li><b>Find</b> (<code>f</code>): flash target LEDs for 15 seconds — use to physically locate a device</li>
+  <li><b>Colour</b> (<code>c</code>): cycle through 6 LED colours (orange, green, blue, white, magenta, yellow)</li>
+  <li><b>Power OFF</b> (<code>o</code>): double-press within 5 seconds to confirm</li>
+  <li><b>Reboot</b> (<code>r</code>): double-press within 5 seconds to confirm</li>
 </ul>
 
 <h3>5) Pair Manager</h3>
+<p>Bond with specific peers so they stay tracked across reboots.</p>
 <ul>
-  <li>Initiate pairing window (60 seconds) with <code>p</code> — TX rate increases during pairing.</li>
-  <li>Bond (<code>b</code>) or unbond (<code>u</code>) peers.</li>
-  <li>Shows bond status: <code>[B]</code> (bonded) or <code>[ ]</code> per peer.</li>
-  <li>Max 20 bonds, saved to NVS (ESP32 Preferences, namespace "totem").</li>
-  <li>States: idle → ARMED (pairing window open) → LATCHED (peer responded).</li>
+  <li>Start pairing window (60 seconds) with <code>p</code> — TX rate increases during pairing</li>
+  <li>Bond (<code>b</code>) or unbond (<code>u</code>) peers</li>
+  <li>Shows bond status: <code>[B]</code> (bonded) or <code>[ ]</code> per peer</li>
+  <li>Max 20 bonds, saved to flash (NVS) and restored on boot</li>
+  <li>States: idle → ARMED (pairing window open) → LATCHED (peer responded)</li>
 </ul>
 
 <h3>6) Capabilities</h3>
+<p>Query mesh peers for their hardware capabilities.</p>
 <ul>
-  <li>Sends a capability query broadcast to all peers.</li>
-  <li>Displays per peer: last 2 MAC bytes, category value.</li>
-  <li>Press <code>Enter</code> to refresh (re-send query).</li>
+  <li>Sends a capability query broadcast to all peers</li>
+  <li>Displays per peer: last 2 MAC bytes, category value</li>
+  <li>Press <code>Enter</code> to refresh</li>
 </ul>
 
 <h3>7) BLE App Status</h3>
+<p>Connects the Cardputer to the <b>Totem mobile companion app</b> via Bluetooth Low Energy.</p>
 <ul>
-  <li>Starts BLE GATT server for Totem mobile app connectivity.</li>
-  <li>Switches ESP-NOW from LR to regular Wi-Fi (11B/G/N) for BLE coexistence.</li>
-  <li>Shows: BLE state (ACTIVE/OFF), app connection status, peer count, bonded count, up to 5 peers.</li>
-  <li>BLE Service UUID: <code>7913b588-0000-4635-b066-baa2cfc197cf</code></li>
-  <li>MTU: 200, TX worker on core 0.</li>
-  <li>On exit: stops BLE, switches back to LR protocol.</li>
+  <li>Starts BLE GATT server and switches ESP-NOW from LR to regular Wi-Fi for BLE coexistence</li>
+  <li>Shows: BLE state (ACTIVE/OFF), app connection status, peer count, bonded count, up to 5 peers</li>
+  <li>On exit: stops BLE and switches back to LR protocol</li>
 </ul>
 
 <hr/>
 
-<h2>⌨️ Controls</h2>
+<h2>📱 Cardputer UI</h2>
 
-<h3>Sub-menu</h3>
-<table>
-  <tr><th>Key</th><th>Action</th></tr>
-  <tr><td><code>;</code></td><td>Move up (wrapping, 150ms debounce)</td></tr>
-  <tr><td><code>.</code></td><td>Move down (wrapping, 150ms debounce)</td></tr>
-  <tr><td><code>Enter</code></td><td>Select mode</td></tr>
-  <tr><td><code>Backspace</code></td><td>Exit to main menu</td></tr>
-</table>
+<h3>Scanner Screen</h3>
+<pre>
+idle ▸ 3 peers   GPS ☉   SOS ✕
+rx:47  bonds:2  pRx:5  relay:3
+─────────────────────────────────
+▸ A7:04:00  -45dBm  Alice    230m NE
+  88:7C:3C  -62dBm  Bob      1.5km SW
+  B7:53:3C  -78dBm  ?        48.85,2.35
 
-<h3>Scanner</h3>
-<table>
-  <tr><th>Key</th><th>Action</th></tr>
-  <tr><td><code>;</code> / <code>.</code></td><td>Navigate peers</td></tr>
-  <tr><td><code>Enter</code></td><td>Open peer info</td></tr>
-  <tr><td><code>s</code></td><td>Toggle SOS beacon</td></tr>
-  <tr><td><code>m</code></td><td>Send mesh relay with current GPS</td></tr>
-  <tr><td><code>x</code></td><td>Clear non-bonded (deactivate) peers</td></tr>
-  <tr><td><code>Backspace</code></td><td>Return to sub-menu</td></tr>
-</table>
+;/. sel ENTER=info s=SOS x=clr
+</pre>
 
-<h3>Peer Info</h3>
-<table>
-  <tr><th>Key</th><th>Action</th></tr>
-  <tr><td><code>b</code></td><td>Bond peer (saved to NVS)</td></tr>
-  <tr><td><code>u</code></td><td>Unbond peer (saved to NVS)</td></tr>
-  <tr><td><code>c</code></td><td>Open compass bearing page</td></tr>
-  <tr><td><code>Backspace</code></td><td>Return to scanner</td></tr>
-</table>
+<h3>Compass Screen</h3>
+<pre>
+       N
+   ╭───────╮
+   │   ▲   │     Peer: 04:00 Alice
+ W │   │   │ E   420m NE 45°
+   │       │     IMU:45
+   ╰───────╯
+       S
 
-<h3>Compass Bearing</h3>
-<table>
-  <tr><th>Key</th><th>Action</th></tr>
-  <tr><td><code>n</code></td><td>Calibrate North (IMU only: face North and press)</td></tr>
-  <tr><td><code>Backspace</code></td><td>Return to peer info</td></tr>
-</table>
+n=calibrate(North) BACK=info
+</pre>
 
-<h3>DemiGod</h3>
-<table>
-  <tr><th>Key</th><th>Action</th></tr>
-  <tr><td><code>;</code> / <code>.</code></td><td>Select target peer</td></tr>
-  <tr><td><code>t</code></td><td>Toggle target (single / ALL broadcast)</td></tr>
-  <tr><td><code>c</code></td><td>Cycle LED colour</td></tr>
-  <tr><td><code>f</code></td><td>Find (flash LEDs 15s)</td></tr>
-  <tr><td><code>o</code></td><td>Power OFF (double-press to confirm)</td></tr>
-  <tr><td><code>r</code></td><td>Reboot (double-press to confirm)</td></tr>
-  <tr><td><code>Backspace</code></td><td>Return to sub-menu</td></tr>
-</table>
+<hr/>
 
-<h3>Pair Manager</h3>
+<h2>⌨️ Keyboard Shortcuts</h2>
 <table>
-  <tr><th>Key</th><th>Action</th></tr>
-  <tr><td><code>;</code> / <code>.</code></td><td>Navigate peers</td></tr>
-  <tr><td><code>p</code></td><td>Start pairing window (60 seconds)</td></tr>
-  <tr><td><code>b</code></td><td>Bond selected peer</td></tr>
-  <tr><td><code>u</code></td><td>Unbond selected peer</td></tr>
-  <tr><td><code>Backspace</code></td><td>Return to sub-menu</td></tr>
-</table>
-
-<h3>Capabilities</h3>
-<table>
-  <tr><th>Key</th><th>Action</th></tr>
-  <tr><td><code>Enter</code></td><td>Refresh (re-send capability query)</td></tr>
-  <tr><td><code>Backspace</code></td><td>Return to sub-menu</td></tr>
+  <tr><th>Context</th><th>Keys</th><th>Action</th></tr>
+  <tr><td>Sub-menu</td><td><code>;</code> / <code>.</code></td><td>Navigate up / down</td></tr>
+  <tr><td>Sub-menu</td><td><code>Enter</code></td><td>Select mode</td></tr>
+  <tr><td>Sub-menu</td><td><code>Backspace</code></td><td>Exit to main menu</td></tr>
+  <tr><td>Scanner</td><td><code>;</code> / <code>.</code></td><td>Navigate peers</td></tr>
+  <tr><td>Scanner</td><td><code>Enter</code></td><td>Open peer info</td></tr>
+  <tr><td>Scanner</td><td><code>s</code></td><td>Toggle SOS beacon</td></tr>
+  <tr><td>Scanner</td><td><code>m</code></td><td>Send mesh relay</td></tr>
+  <tr><td>Scanner</td><td><code>x</code></td><td>Clear non-bonded peers</td></tr>
+  <tr><td>Peer Info</td><td><code>b</code> / <code>u</code></td><td>Bond / Unbond peer</td></tr>
+  <tr><td>Peer Info</td><td><code>c</code></td><td>Open compass</td></tr>
+  <tr><td>Compass</td><td><code>n</code></td><td>Calibrate North (face North, then press)</td></tr>
+  <tr><td>DemiGod</td><td><code>t</code></td><td>Toggle target (single / ALL)</td></tr>
+  <tr><td>DemiGod</td><td><code>c</code></td><td>Cycle LED colour</td></tr>
+  <tr><td>DemiGod</td><td><code>f</code></td><td>Find (flash LEDs 15s)</td></tr>
+  <tr><td>DemiGod</td><td><code>o</code> / <code>r</code></td><td>Power OFF / Reboot (double-press)</td></tr>
+  <tr><td>Pair Manager</td><td><code>p</code></td><td>Start pairing window (60s)</td></tr>
+  <tr><td>Capabilities</td><td><code>Enter</code></td><td>Refresh query</td></tr>
+  <tr><td>All pages</td><td><code>Backspace</code></td><td>Go back</td></tr>
 </table>
 
 <hr/>
@@ -177,17 +185,12 @@ ESP-NOW LR (LoRa 250K, channel 6)
   <tr><td>Max peers</td><td>32</td></tr>
   <tr><td>Peer timeout</td><td>60 seconds</td></tr>
   <tr><td>TX interval</td><td>800ms (normal), 50–100ms (pairing)</td></tr>
-  <tr><td>Mesh TX interval</td><td>6000ms</td></tr>
-  <tr><td>Mesh max hops</td><td>5</td></tr>
-  <tr><td>RSSI capture</td><td>Promiscuous mode callback (<code>esp_wifi_set_promiscuous</code>)</td></tr>
-  <tr><td>RX queue</td><td>FreeRTOS queue, 24 slots</td></tr>
-  <tr><td>Beacon magic</td><td><code>0xA7 0x74</code></td></tr>
-  <tr><td>Beacon size</td><td>71 + name length bytes</td></tr>
-  <tr><td>Bearing calculation</td><td>Haversine distance + azimuth from GPS coordinates</td></tr>
+  <tr><td>Mesh relay interval</td><td>6000ms, max 5 hops</td></tr>
+  <tr><td>RSSI capture</td><td>Promiscuous mode callback</td></tr>
+  <tr><td>Bearing calculation</td><td>Haversine distance + azimuth from GPS</td></tr>
   <tr><td>IMU heading</td><td>Gyroscope Z-axis integration, manual North calibration</td></tr>
-  <tr><td>Bond storage</td><td>NVS Preferences, max 20 bonds (1 byte count + N×6 bytes MAC)</td></tr>
-  <tr><td>DG find duration</td><td>15 seconds</td></tr>
-  <tr><td>Device name</td><td>"Evil-Cardputer"</td></tr>
+  <tr><td>Bond storage</td><td>NVS (flash), max 20 bonds</td></tr>
+  <tr><td>BLE Service UUID</td><td><code>7913b588-0000-4635-b066-baa2cfc197cf</code></td></tr>
 </table>
 
 <hr/>
@@ -201,7 +204,29 @@ GPS spoofing is for testing purposes only.
 
 <hr/>
 
-<h2>📚 Credits</h2>
-<ul>
-  <li><strong><a href="https://github.com/dagnazty" target="_blank">dagnazty</a></strong> — Research and testing of the Totem Compass protocol.</li>
-</ul>
+<h2>❓ FAQ</h2>
+
+<h3><b>Do I need a GPS fix for the scanner to work?</b></h3>
+<p>
+No. The scanner detects peers via ESP-NOW radio regardless of GPS. However, <b>distance and bearing</b> are only shown when both your device and the peer have a valid GPS fix. Without GPS, you still see MAC, RSSI, and name.
+</p>
+
+<h3><b>How does the compass work without a magnetometer?</b></h3>
+<p>
+The Cardputer ADV has a <b>gyroscope (IMU)</b> but no magnetometer. You calibrate by facing North and pressing <code>n</code>. The gyroscope then tracks your rotation relative to that initial heading. This works well for short sessions but may drift over time. If your device has no IMU, the compass falls back to GPS course (you need to be moving at &gt; 3 km/h).
+</p>
+
+<h3><b>What is the range of ESP-NOW LR?</b></h3>
+<p>
+ESP-NOW Long Range (LoRa 250K) typically reaches <b>200-500 meters</b> in open areas, depending on antenna quality and environment. In urban environments with obstacles, expect 50-150 meters. The mesh relay feature (max 5 hops) extends effective range.
+</p>
+
+<h3><b>Can I use this with regular Cardputer (not ADV)?</b></h3>
+<p>
+Yes, but without IMU for compass heading calibration. The compass will rely on GPS course only (you must be moving). You also need the <b>Cap GNSS/LoRa HAT</b> for GPS and ESP-NOW LR.
+</p>
+
+<h3><b>What are the 6 DemiGod LED colours?</b></h3>
+<p>
+Orange (0xFF4000), Green (0x00FF00), Blue (0x0000FF), White (0xFFFFFF), Magenta (0xFF00FF), Yellow (0xFFFF00). Cycle through them with <code>c</code>.
+</p>
