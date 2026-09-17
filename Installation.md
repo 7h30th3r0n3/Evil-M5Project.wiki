@@ -33,6 +33,34 @@ Without these files, many features (UI, portals, NTLM, logs, DeadDrop, etc.) wil
 </p>
 
 
+<h2>🌐 Installation via Web Flasher (easiest, no install)</h2>
+
+<p>
+Flash Evil directly from your browser with <strong>Web Serial</strong> — no M5Burner, no
+esptool, nothing to install. This is the fastest way to get started.
+</p>
+
+<p>
+👉 <strong><a href="https://7h30th3r0n3.github.io/Evil-Flasher/" target="_blank">Open the Evil-Flasher</a></strong>
+</p>
+
+<ol>
+  <li>Prepare your SD card first (see the mandatory step above).</li>
+  <li>Open the flasher in <strong>Chrome</strong> or <strong>Edge</strong> on a desktop
+      (Windows / macOS / Linux). Firefox, Safari, iOS and Android are not supported.</li>
+  <li>Connect your device over USB and select it in the list.</li>
+  <li>Click <strong>Install</strong>, pick the serial port, and let it flash.</li>
+</ol>
+
+<p>
+Supported devices: M5Cardputer, Cardputer ADV, M5AtomS3, CoreS3 / SE, Core2, Fire,
+StickC Plus/Plus2, CYD (1×/2×USB), and the AWOK Dual ESP32 Mini v2 port.
+The firmware is served straight from this repository's <code>binaries/</code> folder.
+</p>
+
+<hr>
+
+
 <h2>🔥 Installation via M5Burner (Direct Flash)</h2>
 
 <p>This is the classic and simplest method.</p>
