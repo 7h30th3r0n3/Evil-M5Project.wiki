@@ -30,6 +30,21 @@ CC1101 Cap HAT (SPI, 300–928 MHz)
          │
          ▼
 [7] Brute Force → exhaustive code transmission
+         │
+         ▼
+[8] Analyze → decode a saved RAW .sub offline through all decoders
+         │
+         ▼
+[9] TPMS Scan → decode tire-pressure sensors (+ spoof your own)
+         │
+         ▼
+[10] ProtoPirate → car-key decoders (PSA / Renault crack, resend)
+         │
+         ▼
+[11] Gates → rolling gate/shutter remotes (read-only identify)
+         │
+         ▼
+[12] OpenSesame → brute-force fixed-code garage remotes (your own)
 </pre>
 </div>
 
@@ -132,6 +147,52 @@ The Cap includes both the CC1101 sub-GHz radio and the ST25R3916 NFC chip on a s
   <li>Includes BETT (18-bit) as a special case</li>
 </ul>
 
+<h3>8) Analyze</h3>
+<p>Run the full decoder stack over a <b>saved RAW capture</b> - the offline version of Read (decode). Use it when a signal was captured with Read RAW but not identified live.</p>
+<ul>
+  <li>Lists up to 40 <code>.sub</code> files from <code>/evil/subghz/</code></li>
+  <li>Replays the RAW pulses from the file through all protocol decoders</li>
+  <li>Shows the decoded protocol / key / bit count, like a live decode</li>
+  <li>Lets you re-send or re-save the recognized signal</li>
+</ul>
+
+<h3>9) TPMS Scan</h3>
+<p>Decode <b>TPMS</b> (Tire Pressure Monitoring System) sensors - the little transmitters inside car wheels that broadcast pressure and temperature.</p>
+<ul>
+  <li>Multi-protocol decoder across the common TPMS bands (315 / 433 MHz, OOK &amp; FSK)</li>
+  <li>Navigable live list of detected sensors; detail view per sensor</li>
+  <li>Decodes: <b>serial</b>, <b>pressure</b> (bar / PSI / kPa), <b>temperature</b>, battery/flags, counter, bit count, TE, band, RSSI, hit count, age</li>
+  <li><b>Spoof</b> (<code>E</code>): transmit a chosen pressure / temperature / repeat count under a captured sensor ID - for testing <b>your own</b> vehicle's dashboard warning</li>
+</ul>
+
+<h3>10) ProtoPirate</h3>
+<p>Car-key sub-GHz decoders ported from the <b>ProtoPirate</b> project (GPLv3). Identifies automotive remotes and, for a couple of schemes, demonstrates the published key-recovery.</p>
+<ul>
+  <li>Navigable list + per-remote detail view</li>
+  <li><code>K</code> = <b>crack</b> where supported: <b>PSA</b> (TEA brute-force) and <b>Renault V1</b> (HITAG2)</li>
+  <li><code>S</code> = <b>Send / Resend</b> page - a recognized or cracked frame can be re-emitted (shown as "PSA (crack)" / "Renault V1 (crack)")</li>
+  <li>Encrypted PSA / Renault V1 frames that have <b>not</b> been cracked are <b>refused</b> for transmission (no blind replay)</li>
+  <li>Rolling-code schemes are decode/identify only - replaying an old code does not open anything</li>
+</ul>
+
+<h3>11) Gates</h3>
+<p>Read-only identifier for <b>rolling-code gate and shutter remotes</b> (Somfy, Nice, Security+, Hormann, CAME...). These cannot be replayed - this module recognizes and catalogs them.</p>
+<ul>
+  <li>Defaults to AM270 (the preset the gate decoders expect); change with <code>C</code> = config</li>
+  <li>Navigable live list + detail (protocol, serial, button, counter, TE)</li>
+  <li>De-duplicated with a seen-count; logs hits to SD</li>
+  <li><b>Rolling code = read-only.</b> It tells you what the remote is; it does not let you clone it</li>
+</ul>
+
+<h3>12) OpenSesame</h3>
+<p>Brute-force every <b>fixed</b> code of a simple garage remote, on <b>your own</b> door. For short fixed-code / DIP-switch protocols only.</p>
+<ul>
+  <li>Pick a protocol from the built-in garage list, then configure (<code>Enter</code>)</li>
+  <li>Two strategies: <b>De Bruijn</b> sequence (fastest - one continuous stream covers every n-bit code) or <b>DIP sequential</b> (each code sent as its own frame)</li>
+  <li>Live progress: pass count / code / percentage, <code>Backspace</code> to stop</li>
+  <li><b>No jamming</b> - it only transmits codes, exactly like pressing a remote many times</li>
+</ul>
+
 <hr/>
 
 <h2>📡 Supported Protocols (41 total)</h2>
@@ -220,6 +281,14 @@ TE: 390
   <tr><td>Waterfall</td><td><code>R</code></td><td>Reset waterfall</td></tr>
   <tr><td>Brute Force</td><td><code>;</code> / <code>.</code></td><td>Select protocol</td></tr>
   <tr><td>Brute Force</td><td><code>Enter</code></td><td>Start</td></tr>
+  <tr><td>Analyze</td><td><code>;</code> / <code>.</code></td><td>Select .sub file</td></tr>
+  <tr><td>Analyze</td><td><code>Enter</code></td><td>Decode file through all decoders</td></tr>
+  <tr><td>TPMS Scan</td><td><code>;</code> / <code>.</code></td><td>Scroll detail / <code>,</code> <code>/</code> change sensor</td></tr>
+  <tr><td>TPMS Scan</td><td><code>E</code></td><td>Spoof page (pressure / temp / repeat) for your own car</td></tr>
+  <tr><td>ProtoPirate</td><td><code>;</code> / <code>.</code></td><td>Navigate list &nbsp; <code>Enter</code> = detail</td></tr>
+  <tr><td>ProtoPirate</td><td><code>K</code> / <code>S</code></td><td>Crack (PSA/Renault) / Send-Resend page</td></tr>
+  <tr><td>Gates</td><td><code>;</code> / <code>.</code></td><td>Navigate &nbsp; <code>Enter</code> = detail &nbsp; <code>C</code> = config</td></tr>
+  <tr><td>OpenSesame</td><td><code>;</code> / <code>.</code> + <code>Enter</code></td><td>Pick protocol, then configure and run</td></tr>
   <tr><td>All modes</td><td><code>Backspace</code></td><td>Go back</td></tr>
 </table>
 
@@ -304,4 +373,29 @@ Start with <b>AM650</b> (OOK, wide bandwidth) — it works for most garage/gate 
 <h3><b>How does Brute Force work?</b></h3>
 <p>
 It transmits every possible code (0 to 2<sup>bits</sup>-1) for a selected protocol with 3 repeats each. Only works for simple fixed-code protocols with ≤16 bits. For example, a 10-bit Linear remote has 1024 possible codes. The firmware shows a progress bar with ETA.
+</p>
+
+<h3><b>What is the difference between Brute Force and OpenSesame?</b></h3>
+<p>
+Both transmit every fixed code, but <b>OpenSesame</b> targets garage remotes specifically and adds the <b>De Bruijn</b> strategy - one continuous stream that contains every n-bit code as a sliding window, so it is dramatically faster than sending each code as a separate frame. Use OpenSesame for garage doors, Brute Force for the generic protocol list. Neither does any jamming.
+</p>
+
+<h3><b>Can ProtoPirate open my car?</b></h3>
+<p>
+ProtoPirate <b>identifies</b> car-key signals and, for <b>PSA</b> and <b>Renault V1</b>, demonstrates the published key recovery so a decrypted frame can be resent. Modern rolling-code keys change on every press, so a captured code is stale immediately - the module refuses to blind-replay an encrypted frame it has not cracked. Test only vehicles you own.
+</p>
+
+<h3><b>Is the TPMS spoof dangerous?</b></h3>
+<p>
+It transmits a chosen pressure/temperature under a sensor ID so you can see your own dashboard react - useful for research and for checking a replacement sensor. Use it only on your own vehicle; broadcasting false readings at other cars is illegal and unsafe.
+</p>
+
+<h3><b>Why can I read my gate remote in Gates but not replay it?</b></h3>
+<p>
+Modern gates (Somfy, Nice, Security+, Hormann...) use <b>rolling codes</b>: each press is a fresh, one-time value. Gates decodes and catalogs the remote (protocol, serial, counter), but the receiver has already advanced past any code you captured, so a replay does nothing. This is interception for analysis only.
+</p>
+
+<h3><b>Does Evil-M5 do RollJam / jamming?</b></h3>
+<p>
+No. Signal jamming and capture-and-replay-while-jamming (RollJam / RollBack) are deliberately <b>not implemented</b>. Every TX mode here only transmits codes, the same as pressing a remote.
 </p>

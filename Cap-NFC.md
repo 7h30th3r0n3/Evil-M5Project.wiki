@@ -1,8 +1,9 @@
 <div align="center">
   <h1>💳 Cap NFC (ST25R3916)</h1>
   <p>
-    NFC reader, writer, and emulator toolkit using the <strong>ST25R3916</strong> Cap HAT.<br/>
-    Read, clone, emulate, and write MIFARE Classic, Ultralight/NTAG, and EMV contactless cards.
+    NFC reader, writer, emulator and <strong>relay</strong> toolkit using the <strong>ST25R3916</strong> Cap HAT.<br/>
+    Read, clone, emulate, write and relay MIFARE Classic, Ultralight/NTAG, DESFire,
+    ISO15693 / FeliCa / ISO14443-B and EMV contactless cards.
   </p>
 
 <hr/>
@@ -27,6 +28,21 @@ ST25R3916 Cap HAT (SPI, ISO14443A)
          │
          ▼
 [6] Write UID → write UID to blank cards (6 methods)
+         │
+         ▼
+[7] Relay/Emul → relay ISO-DEP (EMV/DESFire) over WiFi or ESP-NOW
+         │
+         ▼
+[8] Ultralight/NTAG → dump pages + counter + signature + password BF
+         │
+         ▼
+[9] ISO-V/F/B Scan → poll ISO15693 / FeliCa / ISO14443-B
+         │
+         ▼
+[10] DESFire → enumerate apps/files, try DES/3DES/AES default keys
+         │
+         ▼
+[11] mfkey (MIFARE) → emulate + capture reader nonces for offline mfkey32
 </pre>
 </div>
 
@@ -138,6 +154,57 @@ The Cap includes both the ST25R3916 NFC reader and the CC1101 sub-GHz radio on a
   <li>Shows success with method used, or suggests using a Gen1a/UID card if all fail</li>
 </ul>
 
+<h3>7) Relay/Emul</h3>
+<p>
+Relay a live contactless transaction between a real reader and a real card over a network link - the card and the reader can be in two different places. This is how a full <b>EMV payment</b> or a <b>DESFire</b> exchange is carried end to end (not just the UID).
+</p>
+<ul>
+  <li>Sub-menu: <b>Emul capture</b>, <b>Relay: Reader (A)</b>, <b>Relay: Emul (B)</b>, <b>VirtCard (A) noHAT</b></li>
+  <li><b>Reader (A)</b> sits against the payment terminal and emulates the card; <b>Emul (B)</b> sits against the real card and reads it. The two halves forward every APDU to each other in real time.</li>
+  <li>Two transports: <b>APK (WiFi phone)</b> - pair with the companion Android app so a phone's NFC is one half; or <b>Dual (2 Cardputer)</b> - two Cardputers, each with its own NFC Cap.</li>
+  <li>Full ISO-DEP bridging: RATS/ATS, I-block chaining, block-number toggling, WTX keep-alive - so slow operations (certificate reads, GENERATE AC) do not time out.</li>
+  <li>Optional transaction logging to SD (buffered in RAM, flushed on exit) so it does not disturb timing - see <code>relaylog</code> serial command.</li>
+</ul>
+
+<h3>8) Ultralight / NTAG</h3>
+<p>Deep dump and audit of NXP Ultralight / NTAG tags (the chips behind most NFC stickers and some transit/event tickets).</p>
+<ul>
+  <li>Identifies the exact chip via GET_VERSION (Ultralight EV1, NTAG213/215/216...), falls back to legacy Ultralight</li>
+  <li>Dumps all pages (up to 231 pages / NTAG216), 4 pages per READ</li>
+  <li>Reads the one-way <b>counter</b> and the ECC <b>originality signature</b> when supported</li>
+  <li><b>Password brute-force</b>: tries a hit list then a dictionary from <code>/evil/nfc/ul_pwd.txt</code>, reports the PWD + PACK if found</li>
+  <li>Scrollable hex page viewer; flags the first locked page</li>
+</ul>
+
+<h3>9) ISO-V/F/B Scan</h3>
+<p>Poll the non-ISO14443A card families that the ST25R3916 also supports - a quick "what kind of card is this?" sweep.</p>
+<ul>
+  <li><b>ISO14443-B</b> (REQB): reports the PUPI and ATQB</li>
+  <li><b>FeliCa</b> (Polling): reports the IDm and PMm (Japanese transit/payment)</li>
+  <li><b>ISO15693</b> (vicinity / NFC-V): inventory (deferred / stream mode)</li>
+  <li>Always restores the NFC-A reader afterwards (full re-init) so the other modules keep working</li>
+</ul>
+
+<h3>10) DESFire</h3>
+<p>Enumerate and audit a MIFARE DESFire card (EV1/EV2 - access control, transit, secure badges).</p>
+<ul>
+  <li>Establishes ISO-DEP, runs GET_VERSION: hardware version, protocol, storage size, UID, production week</li>
+  <li>Reads the PICC master key settings and number of keys</li>
+  <li>Tries the <b>zero/default key</b> on the master application in AES, then DES/3DES</li>
+  <li>Dictionary auth from <code>/evil/nfc/desfire_keys.txt</code> (AES) on the PICC master key</li>
+  <li>Lists every application AID and tries the default key on each</li>
+  <li>Detection/audit only - it reports which keys are still at default, it does not break proper keys</li>
+</ul>
+
+<h3>11) mfkey (MIFARE)</h3>
+<p>Recover a MIFARE Classic sector key that the firmware's dictionary does not know, by capturing the authentication from a <b>real reader</b>.</p>
+<ul>
+  <li>The Cardputer <b>emulates</b> a MIFARE Classic card; when a real reader authenticates, it records the encrypted <code>{nr, ar}</code> nonces</li>
+  <li>Nonces are appended to <code>/evil/mfkey_nonces.txt</code></li>
+  <li>Run the offline <b>mfkey32</b> solver (<code>tools/mfkey_solve</code>) on a computer to recover the key from two captured auths</li>
+  <li>Optional <b>full emulation</b> mode as well - this is the attacker-side complement to Read Tag's dictionary</li>
+</ul>
+
 <hr/>
 
 <h2>📁 SD Card</h2>
@@ -146,7 +213,12 @@ The Cap includes both the ST25R3916 NFC reader and the CC1101 sub-GHz radio on a
   tag_XXXXXXXX.txt      ← saved tag dumps (from Read Tag)
   emv_XXXX.txt          ← EMV card data (from EMV Reader)
   keys.txt              ← custom MIFARE key dictionary (one hex key per line)
-  *.nfc / *.txt         ← dumps used by Write Clone / Write UID
+  ul_pwd.txt            ← Ultralight/NTAG password dictionary (Ultralight/NTAG)
+  desfire_keys.txt      ← DESFire AES key dictionary (DESFire)
+  *.nfc / *.txt         ← dumps used by Write Clone / Write UID (.nfc = Flipper)
+/evil/
+  mfkey_nonces.txt      ← captured reader nonces (mfkey, for offline mfkey32)
+  relay_log.txt         ← optional transaction log (Relay/Emul)
 </pre>
 
 <h3>Saved tag format</h3>
@@ -193,6 +265,10 @@ Currency: Euro (0978)
   <tr><td>Write NDEF</td><td><code>Enter</code></td><td>Write to tag</td></tr>
   <tr><td>Write Clone/UID</td><td><code>;</code> / <code>.</code></td><td>Navigate files</td></tr>
   <tr><td>Write Clone/UID</td><td><code>Enter</code></td><td>Select and start write</td></tr>
+  <tr><td>Relay/Emul</td><td><code>;</code> / <code>.</code> + <code>Enter</code></td><td>Pick role (Reader A / Emul B / capture) and transport</td></tr>
+  <tr><td>Ultralight/NTAG</td><td><code>;</code> / <code>.</code></td><td>Scroll hex pages &nbsp; <code>Backspace</code> = rescan during PWD BF</td></tr>
+  <tr><td>ISO-V/F/B Scan</td><td><code>Enter</code></td><td>Rescan</td></tr>
+  <tr><td>DESFire</td><td><code>;</code> / <code>.</code></td><td>Scroll enumeration result</td></tr>
   <tr><td>All modes</td><td><code>Backspace</code></td><td>Go back</td></tr>
 </table>
 
@@ -209,7 +285,10 @@ Currency: Euro (0978)
   <tr><td>MIFARE Crypto1</td><td>Full software LFSR implementation</td></tr>
   <tr><td>Default keys</td><td>12 standard + custom from <code>/evil/nfc/keys.txt</code></td></tr>
   <tr><td>UID emulation</td><td>ST25R3916 target mode, 120s timeout</td></tr>
-  <tr><td>EMV transport</td><td>ISO-DEP (RATS), APDU I-block chaining</td></tr>
+  <tr><td>EMV transport</td><td>ISO-DEP (RATS), APDU I-block chaining, block-number toggle</td></tr>
+  <tr><td>Other card families</td><td>ISO14443-B (REQB), FeliCa (Polling), ISO15693 (inventory)</td></tr>
+  <tr><td>DESFire auth</td><td>DES / 3DES / AES (default-key + SD dictionary)</td></tr>
+  <tr><td>Relay transport</td><td>WiFi/TCP (:5566) or ESP-NOW; WTX keep-alive, FWI=14</td></tr>
   <tr><td>SPI bus sharing</td><td>Shared with CC1101 and SD card (different CS pins)</td></tr>
 </table>
 
@@ -255,4 +334,24 @@ MIFARE Classic sectors are protected by <b>Crypto1 keys</b>. The firmware tries 
 <h3><b>What NDEF record types can I write?</b></h3>
 <p>
 Currently <b>URL</b> and <b>Text</b> records. The URL mode uses NDEF URI encoding with standard prefixes. Both are written to NTAG/Ultralight tags only (SAK 0x00 or 0x04).
+</p>
+
+<h3><b>How is Relay/Emul different from "Emulate UID"?</b></h3>
+<p>
+"Emulate UID" only replays a static UID - good enough for basic UID-only access control. <b>Relay/Emul</b> forwards the <b>entire ISO-DEP conversation</b> (APDUs) between a real card and a real reader over WiFi or ESP-NOW, so protocols with live crypto (EMV payment, DESFire) actually complete. One half holds the card, the other half faces the terminal.
+</p>
+
+<h3><b>Do I need two Cardputers for the relay?</b></h3>
+<p>
+No. Two transports are supported: <b>Dual (2 Cardputer)</b> - each with an NFC Cap - or <b>APK (WiFi phone)</b>, where the companion <b>EvilRelay</b> Android app uses the phone's own NFC as one half, so a single Cardputer + Cap is enough. The phone joins the Cardputer over WiFi (or a shared hotspot), picks Reader or Emulator, and relays the APDUs through the same frame protocol.
+</p>
+
+<h3><b>Does the relay let me spend someone's money?</b></h3>
+<p>
+It only works <b>live</b>, in real time, while the genuine card is present and within range of the Emul half - exactly like tapping the real card yourself. Nothing is stored or reusable: the cryptogram is single-use and the card must be physically there. Use it strictly on <b>your own cards</b>, for authorized research into relay distance and relay-resistance (RRP) defenses.
+</p>
+
+<h3><b>What is the mfkey module for?</b></h3>
+<p>
+When Read Tag cannot find a sector key (the card uses a non-default key), mfkey captures that key indirectly: the Cardputer emulates the card, a real reader authenticates, and the encrypted nonces are logged. The offline <b>mfkey32</b> solver then computes the key from two captured authentications. You need access to a legitimate reader for the target card.
 </p>
