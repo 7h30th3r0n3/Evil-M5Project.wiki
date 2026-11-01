@@ -74,5 +74,8 @@
 - [WPS Auditor](WPS-Auditor)
 - [Cap Sub-GHz](Cap-Sub-GHz)
 - [Cap NFC](Cap-NFC)
+- [Cap LoRaWAN](Cap-LoRaWAN)
+- [WiFi Radar](WiFi-Radar)
+- [SMB Explorer](SMB-Explorer)
 - [Settings](Settings)
 - [Customing Theming](Customing-Theming)
