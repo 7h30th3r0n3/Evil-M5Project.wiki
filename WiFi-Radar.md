@@ -9,21 +9,25 @@
 <hr/>
 <h2>🚀 Workflow</h2>
 <pre>
-Built-in 2.4 GHz radio (no HAT)
-         │
-         ▼
-[Scope]   radar sweep → blips (angle = device, radius = signal)
-   │
-   ├── [Types]    live breakdown: mgmt / ctrl / data / attack
-   ├── [List]     per-device list (MAC, type, channel, RSSI, age)
-   ├── [Channels] activity bars across channels 1-14
-   ├── [BLE]      switch radio to passive BLE advertisement scan
-   └── [Detail]   full info on the aimed device
-         │
-         ▼
-Optional: live pcap → Wireshark over USB-CDC  (toggle 'p')
+  Built-in 2.4 GHz radio (no HAT)
+      |
+      v
+  SCOPE    radar sweep, each device is a blip (angle = device, radius = signal)
+      |
+      +--  Types      how much mgmt / ctrl / data / attack traffic
+      +--  List       every device (MAC, type, channel, RSSI, age)
+      +--  Channels   activity bars across channels 1-14
+      +--  BLE        switch the radio to a passive Bluetooth scan
+      +--  Detail     full info on the aimed device
+      |
+      v
+  Optional: live capture --&gt; Wireshark over USB  (press 'p')
 </pre>
 </div>
+
+<p><i>In plain words: a passive "radar" that shows every WiFi and Bluetooth device around you as a
+dot on a scope, tells you what kind of traffic is in the air, and warns you when it sees a WiFi
+deauth attack. It only listens, it never transmits.</i></p>
 
 <hr/>
 
@@ -102,7 +106,7 @@ you can inspect the frames live with a proper link layer (radiotap for WiFi, BLE
   <tr><td><code>;</code> / <code>.</code></td><td>Aim: cycle the selected device</td></tr>
   <tr><td><code>,</code> / <code>/</code></td><td>Channel down / up (locks the channel)</td></tr>
   <tr><td><code>h</code></td><td>Unlock channel (resume hopping)</td></tr>
-  <tr><td><code>Enter</code></td><td>Cycle view (Scope → Types → List → Channels → BLE → Detail)</td></tr>
+  <tr><td><code>Enter</code></td><td>Cycle view (Scope -> Types -> List -> Channels -> BLE -> Detail)</td></tr>
   <tr><td><code>p</code></td><td>Toggle pcap stream to Wireshark</td></tr>
   <tr><td><code>a</code></td><td>Toggle the deauth alert beep (off by default)</td></tr>
   <tr><td><code>c</code></td><td>Include / exclude control frames</td></tr>

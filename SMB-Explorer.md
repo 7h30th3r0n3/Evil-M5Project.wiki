@@ -9,26 +9,29 @@
 <hr/>
 <h2>🚀 Workflow</h2>
 <pre>
-WiFi (STA, already connected)
-         │
-         ▼
-[1] Discover   → ARP-blast the /24, TCP-probe 445 on responders only, name each host
-         │
-         ▼
-[2] Connect    → SMB2 negotiate (2.0.2 / 2.1) + NTLMSSP
-         │          anonymous → guest → login / pass-the-hash / spray
-         ▼
-[3] Shares     → srvsvc enumeration, LOCK tag on shares you cannot open
-         │
-         ├── Browse        → walk folders, download files to SD
-         ├── Spider        → recursive tree + loot finder + secret peek → SD
-         ├── Mirror        → recursive download → SD
-         ├── Report        → recon + per-share R/W access matrix → SD
-         ├── Host info      → full name / domain / dialect / signing
-         ├── Login / PtH    → user+password, or NT hash from SD
-         └── Creds spray    → NTLMv2 wordlist from SD
+  WiFi connected
+      |
+      v
+  1. DISCOVER    find SMB hosts      (ARP sweep, then port 445; names each host)
+      |
+      v
+  2. CONNECT     log in              (anonymous &gt; guest &gt; user / hash / spray)
+      |
+      v
+  3. SHARES      list the shares     (ones you cannot open are tagged LOCK)
+      |
+      v
+  4. ACT on a share:
+       - Browse    walk folders, download files to SD
+       - Spider    recursive tree + find and peek secrets   --&gt; SD
+       - Mirror    recursive download of a folder           --&gt; SD
+       - Report    who can read / write each share          --&gt; SD
 </pre>
 </div>
+
+<p><i>In plain words: it finds the file servers on your network, logs into them, and lets you
+look through and copy their shared folders, flag files that look like secrets, and see what you
+are allowed to read or change.</i></p>
 
 <hr/>
 
@@ -123,7 +126,7 @@ method Windows uses) and listed.</p>
       (several reads in flight at once) so large files are not limited by network round-trip time.</li>
 </ul>
 
-<h3>6) Spider (recursive tree + loot) &rarr; SD</h3>
+<h3>6) Spider (recursive tree + loot) -> SD</h3>
 <p>From inside a folder, <code>&lt;spider to SD&gt;</code> walks the whole subtree and records it.</p>
 <ul>
   <li>First an <b>extension picker</b> appears: toggle the file types you want to collect, <code>ALL</code>
@@ -140,12 +143,12 @@ method Windows uses) and listed.</p>
   <li>Iterative (no deep recursion), bounded and memory-safe; <code>Backspace</code> aborts and saves what was found.</li>
 </ul>
 
-<h3>7) Mirror (recursive download) &rarr; SD</h3>
+<h3>7) Mirror (recursive download) -> SD</h3>
 <p><code>&lt;mirror to SD&gt;</code> recursively downloads a folder to <code>/evil/smb/mirror/&lt;share&gt;/...</code>,
 recreating the directory structure, skipping files larger than a per-file cap. A live counter shows files,
 size and skipped count; <code>Backspace</code> aborts.</p>
 
-<h3>8) Report + access matrix &rarr; SD</h3>
+<h3>8) Report + access matrix -> SD</h3>
 <p><code>&lt;report+matrix&gt;</code> writes <code>/evil/smb/report_&lt;ip&gt;.txt</code> with the full recon:</p>
 <ul>
   <li>Host IP, computer name, domain, SMB dialect, signing (required / optional), the identity used.</li>
@@ -191,17 +194,17 @@ DOMAIN\user:rid:lm:nt:::     (pwdump / secretsdump output)</pre></li>
 <h2>📁 SD Card</h2>
 <pre>
 /evil/smb/
-  hosts.txt                 ← extra target IPs to merge into discovery
-  smb_users.txt             ← usernames for combo spray
-  smb_pass.txt              ← passwords for combo spray
-  smb_creds.txt             ← user:password pairs for spray
-  smb_hashes.txt            ← NT hashes for pass-the-hash
-  smb_hits.txt              ← successful spray results
-  spider_&lt;share&gt;.txt         ← recursive tree (spider)
-  loot_&lt;share&gt;.txt           ← secret-looking files + peeked lines
-  mirror/&lt;share&gt;/...         ← mirrored files
-  report_&lt;ip&gt;.txt            ← recon + R/W access matrix
-  session.log               ← timestamped action log
+  hosts.txt                 <- extra target IPs to merge into discovery
+  smb_users.txt             <- usernames for combo spray
+  smb_pass.txt              <- passwords for combo spray
+  smb_creds.txt             <- user:password pairs for spray
+  smb_hashes.txt            <- NT hashes for pass-the-hash
+  smb_hits.txt              <- successful spray results
+  spider_&lt;share&gt;.txt         <- recursive tree (spider)
+  loot_&lt;share&gt;.txt           <- secret-looking files + peeked lines
+  mirror/&lt;share&gt;/...         <- mirrored files
+  report_&lt;ip&gt;.txt            <- recon + R/W access matrix
+  session.log               <- timestamped action log
 </pre>
 <p>Template files (<code>smb_creds.txt</code>, <code>smb_hashes.txt</code>) are created with comments the
 first time you use the matching feature, so you have somewhere to paste your wordlists.</p>

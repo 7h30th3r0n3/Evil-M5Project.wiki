@@ -8,20 +8,25 @@
 <hr/>
 <h2>🚀 Workflow</h2>
 <pre>
-Cap LoRa-1262 HAT (SX1262, SPI)
-         │
-         ▼
-[1] Listen on a LoRaWAN channel (EU868 plan, BW125, sync word 0x34)
-         │
-         ▼
-[2] Decode the MAC layer of each received frame
-         │          MHDR → message type + direction
-         │          Join-request → JoinEUI / DevEUI / DevNonce
-         │          Data → DevAddr / FCtrl / FCnt / FPort / lengths / MIC
-         ▼
-[3] Display live + log captured frames to SD
+  Cap LoRa-1262 HAT (SX1262)
+      |
+      v
+  1. LISTEN   on a LoRaWAN channel (EU868, BW125, sync word 0x34)
+      |
+      v
+  2. DECODE   the MAC layer of each frame:
+       - MHDR          message type + direction (uplink / downlink)
+       - Join-request  JoinEUI / DevEUI / DevNonce
+       - Data frame    DevAddr / FCtrl / FCnt / FPort / lengths / MIC
+      |
+      v
+  3. SHOW     live on screen + log every frame to SD
 </pre>
 </div>
+
+<p><i>In plain words: it quietly listens to the LoRa radio used by IoT sensors and reads the
+"envelope" of each message (who sent it, counters, ports) without decrypting the contents. It only
+receives, it never transmits.</i></p>
 
 <hr/>
 
