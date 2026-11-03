@@ -93,8 +93,8 @@ channel for APs), RSSI, frame counts and age.</p>
 <h2>🧪 Wireshark bridge</h2>
 <p>
 Press <code>p</code> to stream the live capture to a computer as <b>pcap over USB-CDC</b>. On the desktop,
-the extcap helper shipped in the repo (<code>tools/evil-wifi-radar-extcap.py</code>, see
-<code>tools/WIRESHARK-CARDPUTER.md</code>) exposes the Cardputer as a capture interface in Wireshark, so
+the extcap helper shipped in the repo (<code>utilities/WiFi-Radar-Wireshark/evil-wifi-radar-extcap.py</code>, see
+<code>utilities/WiFi-Radar-Wireshark/WIRESHARK-CARDPUTER.md</code>) exposes the Cardputer as a capture interface in Wireshark, so
 you can inspect the frames live with a proper link layer (radiotap for WiFi, BLE-LL for the BLE view).
 </p>
 
@@ -150,7 +150,7 @@ simultaneously, so the BLE view takes the radio over while it is open and the Wi
 
 <h3><b>How do I get the capture into Wireshark?</b></h3>
 <p>Press <code>p</code> to start the pcap stream, then on your computer use the
-<code>tools/evil-wifi-radar-extcap.py</code> helper (instructions in <code>tools/WIRESHARK-CARDPUTER.md</code>)
+<code>utilities/WiFi-Radar-Wireshark/evil-wifi-radar-extcap.py</code> helper (instructions in <code>utilities/WiFi-Radar-Wireshark/WIRESHARK-CARDPUTER.md</code>)
 to add the Cardputer as a Wireshark capture interface over USB.</p>
 
 <h3><b>Why do devices always appear at the same angle?</b></h3>
