@@ -12,7 +12,7 @@
 - [Karma Attack](Karma-Attack)
 - [Automated Karma Attack](Automated-Karma-Attack)
 - [Karma Spear](Karma-Spear)
-- [Bluetooth Serial Control](Bluetooth-Serial-Control)
+- [Serial API](Serial-API)
 - [Wardriving](Wardriving)
 - [Wardriving Master](Wardriving-Master)
 - [Beacon Spam](Beacon-Spam)
