@@ -56,3 +56,11 @@ Forged Meshtastic packets TX on the public channel
 <h2>📻 RF Config</h2>
 <p>The <b>Setup LoRa (RF)</b> screen sets two fields, region and modem preset, plus a channel slot. The channel frequency is derived from region + preset (and slot) and applied to the SX1262; attacks are blocked until a preset is confirmed here.</p>
 <p>Regions range from US (902-928 MHz) through EU_868, EU_433, ANZ, RU, KR, TW, IN, NZ_865, TH, UA_868, UA_433, MY_919, MY_433, SG_923 to JP, each with its own band and max power. Presets go from ShortTurbo (500 kHz BW, SF7) through MediumFast, LongFast (250 kHz, SF11, default) to VeryLongSlow (62.5 kHz, SF12), each setting bandwidth, spreading factor and coding rate. Each preset carries the matching Meshtastic channel hash (LongFast = 0x08) so forged packets land on the correct public channel. PoisonMesh transmits with LoRa sync word 0x2B. Hardware: Cardputer ADV + Cap LoRa-1262 (SX1262, 850-960 MHz).</p>
+
+
+<hr/>
+
+<h2>🙌 Credits</h2>
+<p>
+PoisonMesh and PoisonCore are the work of <a href="https://github.com/TenoTrash">TenoTrash</a>, contributed to Evil-M5Project via <a href="https://github.com/7h30th3r0n3/Evil-M5Project/pull/136">PR #136</a>. Original project: <a href="https://github.com/TenoTrash/PoisonMesh">TenoTrash/PoisonMesh</a>.
+</p>

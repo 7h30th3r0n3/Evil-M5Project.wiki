@@ -53,3 +53,11 @@ Forged MeshCore packets TX on the Public channel
 <h2>📻 RF Config</h2>
 <p>The <b>Config RF</b> screen exposes six editable fields: Preset, Freq, BW, SF, CR and TxPwr, which must be reviewed before any transmission (attacks are blocked until a preset is confirmed). Choosing a preset loads its frequency, bandwidth, spreading factor and coding rate, and each field can then be tuned by hand.</p>
 <p>Built-in presets are AU 915 (915.8 MHz, 250 kHz BW, SF10, CR5), EU 869 (869.618 MHz, 62.5 kHz, SF8, CR5), US 906 (906.875 MHz, 250 kHz, SF10, CR5) and Custom (starts from AU 915). Frequency steps in 0.1 MHz, bandwidth cycles through 62.5 / 125 / 250 / 500 kHz, SF ranges 7-12 and CR ranges 5-8. PoisonCore transmits with LoRa sync word 0x12. Hardware: Cardputer ADV + Cap LoRa-1262 (SX1262).</p>
+
+
+<hr/>
+
+<h2>🙌 Credits</h2>
+<p>
+PoisonMesh and PoisonCore are the work of <a href="https://github.com/TenoTrash">TenoTrash</a>, contributed to Evil-M5Project via <a href="https://github.com/7h30th3r0n3/Evil-M5Project/pull/136">PR #136</a>. Original project: <a href="https://github.com/TenoTrash/PoisonMesh">TenoTrash/PoisonMesh</a>.
+</p>
