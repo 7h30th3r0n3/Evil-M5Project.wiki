@@ -215,7 +215,7 @@ without compiling the project yourself and run multiple firmware without using a
 
   <li>Ensure that <strong>PSRAM is disabled</strong> in the Tools menu.</li>
 
-  <li>Upload the script to your <strong>M5Core2</strong> device.</li>
+  <li>Upload the sketch to your device.</li>
 
   <li>Restart the device if needed.</li>
 </ol>
@@ -230,38 +230,63 @@ You must change:
 <ul>
   <li>Flash size to <strong>8MB</strong></li>
   <li>
-    Partition scheme to
-    <code>8M with spiffs (3MB APP / 1.5MB SPIFFS)</code>
+    A partition that gives the app at least <strong>4 MB</strong>. Recent builds exceed 3 MB, so the
+    stock <code>8M with spiffs (3MB APP / 1.5MB SPIFFS)</code> scheme is <strong>too small</strong>.
+    Use the custom <code>partitions.csv</code> shown in the arduino-cli section below (easiest), or an
+    equivalent 4 MB-app scheme.
   </li>
 </ul>
 
 <p>
-Otherwise, <strong>space errors may occur</strong>.
+Otherwise, <strong>"text section too large" / space errors occur</strong>.
 </p>
 
 <hr>
 
 <hr>
 
-<h3>⌨️ Compile with arduino-cli</h3>
+<h3>⌨️ Compile with arduino-cli (recommended)</h3>
 
-<p>If you prefer the command line over the Arduino IDE:</p>
+<p>This is how the firmware is actually built. The Cardputer build is now larger than
+<strong>3 MB</strong>, so the stock <code>8M with spiffs (3 MB APP)</code> partition is
+<strong>too small and will fail</strong>. A custom partition that gives the app <strong>4 MB</strong>
+is used instead, plus one extra compiler flag for the large binary.</p>
 
-<pre><code># Install M5Stack core if not already done
-arduino-cli core install m5stack:esp32
+<p><strong>1. Install the M5Stack core</strong> (ESP32 Arduino 2.1.4 is the tested version):</p>
+<pre><code>arduino-cli core install m5stack:esp32@2.1.4</code></pre>
 
-# Compile
-arduino-cli compile --fqbn m5stack:esp32:m5stack_cardputer \
-  --build-property "build.partitions=huge_app" \
-  --build-property "upload.maximum_size=3145728" \
-  Evil-Cardputer-v1-5-4.ino
+<p><strong>2. Lay out the sketch</strong> in its own folder, with the project <code>src/</code> headers
+next to the <code>.ino</code> and a custom <code>partitions.csv</code>:</p>
+<pre><code>EvilCardputer/
+├── EvilCardputer.ino      # the Evil-Cardputer-vX.ino, renamed to match the folder
+├── src/                   # all project headers (ship them with the .ino)
+└── partitions.csv         # custom 4 MB-app layout (below)</code></pre>
 
-# Flash (replace COMXX with your port)
-arduino-cli upload --fqbn m5stack:esp32:m5stack_cardputer --port COMXX \
-  Evil-Cardputer-v1-5-4.ino
-</code></pre>
+<p><code>partitions.csv</code> (8 MB flash, 4 MB app):</p>
+<pre><code># Name,    Type, SubType,  Offset,    Size
+nvs,       data, nvs,      0x9000,    0x5000,
+otadata,   data, ota,      0xe000,    0x2000,
+app0,      app,  ota_0,    0x10000,   0x400000,
+spiffs,    data, spiffs,   0x410000,  0x3E0000,
+coredump,  data, coredump, 0x7F0000,  0x10000,</code></pre>
 
-<p>Find your port with <code>arduino-cli board list</code>.</p>
+<p><strong>3. Compile.</strong> <code>PartitionScheme=custom</code> makes the core use the
+<code>partitions.csv</code> next to the sketch, and <code>-mtext-section-literals</code> keeps the
+large build within the Xtensa l32r literal-pool reach:</p>
+<pre><code>arduino-cli compile \
+  --fqbn m5stack:esp32:m5stack_cardputer:FlashSize=8M,PartitionScheme=custom,PSRAM=disabled \
+  --build-property "compiler.c.extra_flags=-mtext-section-literals" \
+  --build-property "compiler.cpp.extra_flags=-mtext-section-literals" \
+  EvilCardputer</code></pre>
+
+<p><strong>4. Flash</strong> (find your port with <code>arduino-cli board list</code>; on the Cardputer
+hold <code>G0</code> while plugging in USB if it does not enter download mode by itself):</p>
+<pre><code>arduino-cli upload \
+  --fqbn m5stack:esp32:m5stack_cardputer:FlashSize=8M,PartitionScheme=custom,PSRAM=disabled \
+  -p /dev/ttyACM0 EvilCardputer</code></pre>
+
+<p>On other boards, replace the FQBN accordingly (for example
+<code>m5stack:esp32:m5stack_core2</code>) and keep the 4 MB-app partition.</p>
 
 <p>
 First time using Arduino IDE or something not working correctly?<br>
@@ -290,7 +315,7 @@ Check the video section or ask for help on the Discord!
     Cardputer users must use:
     <ul>
       <li>Flash Size: <strong>8MB</strong></li>
-      <li>Partition: <code>8M with spiffs (3MB APP / 1.5MB SPIFFS)</code></li>
+      <li>Partition: a <strong>4 MB-app</strong> layout (custom <code>partitions.csv</code>, see Compile section). The stock 3 MB-app scheme is now too small.</li>
     </ul>
   </li>
 </ul>
