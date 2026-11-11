@@ -100,13 +100,15 @@ The Cap includes both the CC1101 sub-GHz radio and the ST25R3916 NFC chip on a s
 </ul>
 
 <h3>3) Saved (replay .sub)</h3>
-<p>Browse and replay previously saved signals from the SD card.</p>
+<p>Browse and replay previously saved signals from the SD card, now organized in folders.</p>
 <ul>
-  <li>Lists up to 20 <code>.sub</code> files from <code>/evil/subghz/</code></li>
-  <li>Scrollable file browser — select a file and press <code>Enter</code> to replay</li>
+  <li>Lists <b>every</b> <code>.sub</code> file under <code>/evil/subghz/</code> with <b>no limit</b> (the old 20-file cap is gone - saves were never limited, only the browser was)</li>
+  <li><b>Folders</b>: subdirectories show as <code>[name]</code> so you can organize captures however you like (e.g. <code>/evil/subghz/cars/</code>, <code>/portals/</code>). <code>Enter</code> on a folder opens it, <code>[..]</code> or <code>BACK</code> goes up one level (<code>BACK</code> at the root exits)</li>
+  <li><code>N</code> = create a new folder in the current directory (type the name on-device)</li>
+  <li>Scrollable browser - select a file and press <code>Enter</code> for its details, then replay</li>
   <li>Automatically sets frequency from the file header</li>
-  <li><b>Flipper Zero compatible</b>: you can copy <code>.sub</code> files between devices</li>
-  <li><code>D</code> = delete file (with confirmation)</li>
+  <li><b>Flipper Zero compatible</b>: copy <code>.sub</code> files between devices, folder layout included</li>
+  <li><code>D</code> = delete the selected file (with confirmation; folders are left untouched)</li>
 </ul>
 
 <h3>4) Freq Analyzer</h3>

@@ -32,13 +32,8 @@ Performing this on networks you do not own or manage is illegal.
 
 <h2>🚀 Quick Start</h2>
 <ol>
-  <li>Select <b>Deauther Attack</b> from the device menu.</li>
-  <li>Choose target:
-    <ul>
-      <li><b>AP Mode</b>: target BSSID (router/AP)</li>
-      <li><b>Client Mode</b>: specific station connected to the AP</li>
-    </ul>
-  </li>
+  <li>Select <b>Deauther</b> from the device menu. It now <b>scans and shows the network list right away</b> (the same picker as "Select Network", with signal bars and lock icons), so you choose the target on the spot - no need to run "Select Network" first.</li>
+  <li>Pick the target AP with <code>;</code> / <code>.</code> and <code>Enter</code>, confirm the attack, then choose whether to also sniff the EAPOL handshake.</li>
   <li>Attack begins → deauth flood + sniffing active.</li>
   <li>Captured handshakes are saved as:
     <pre>/evil/handshakes/&lt;BSSID&gt;.pcap</pre>

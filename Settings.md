@@ -80,6 +80,13 @@
 - **Default:** `115200`
 - **Effect:** Sets GPS UART speed and restarts GPS serial.
 
+### 🛰️ GPS Diagnostics
+- **Menu:** `GPS Diagnostics`
+- **Keys written:** `baudrate_gps`, `gps_pins_mode` (persists the detected combo)
+- **Effect:** Troubleshooting tool for "GPS not detected". It auto-sweeps the plausible RX/TX pin pairs (ADV `15/13`, Cardputer `1/-1`, Grove `1/2`, swapped) across the common baudrates (`9600` to `115200`), locks onto and saves the first combo that produces valid NMEA, then shows a live view: raw NMEA sentences, satellite count, fix status, lat/lon, and the active pins/baud.
+- **Reading it:** `NO DATA` after the sweep points to a wiring / antenna / hardware problem (no combo produced data). `DATA` with `fix no` means everything is wired right and the receiver just needs a clear sky view and cold-start warmup time.
+- Press `BACK` to abort the sweep or exit the live view.
+
 ---
 
 ### 🖼️ Startup Image
@@ -178,6 +185,14 @@
   - `1` → `172.0.0.1`
 - **Default:** `0`
 - **Effect:** Selects AP IP for Captive Portal and affects portal host/IP rewriting.
+
+### 🔋 Power Save (menu idle)
+Dims the screen then light-sleeps the device after inactivity **in the menu only** (never during an active attack or capture). Any keyboard key wakes it instantly and restores brightness.
+- **Menu:** `Power: Dim after (Xs)` / `Power: Dim level (Y%)` / `Power: Sleep after (Zs)`
+- **Keys:** `dim_after`, `dim_level`, `sleep_after`
+- **Values:** seconds for the delays (`0` = disabled); percent `0-100` for the dim level
+- **Default:** `0` / `20` / `0` (disabled)
+- **Effect:** After `dim_after` seconds idle in the menu, brightness drops to `dim_level`% (same scale as the Brightness setting). After a further `sleep_after` seconds it enters light sleep (fast wake, state preserved). Pressing any key resets the timer and restores full brightness.
 
 ---
 

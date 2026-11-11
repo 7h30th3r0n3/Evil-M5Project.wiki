@@ -40,6 +40,19 @@
 
 ---
 
+## 🎮 On-Device Controls
+
+The Karma Spear interface is interactive while it cycles through `KarmaList.txt`:
+
+- **Pause / resume** - `p` or `Space` holds the current rogue AP up (freezes the countdown) so a device has time to connect; press again to resume cycling.
+- **Previous / next SSID** - `,` and `.` step through the list manually instead of waiting for the auto-cycle.
+- **Add a target on the fly** - press `a` to type a new SSID; it is appended to `KarmaList.txt` and added to the live list, no reboot needed.
+- **Back** - `Backspace` exits.
+
+When a client connects (karma success), Karma Spear remembers the winning SSID and, on exit, launches **Start Captive Portal** cloned on that SSID, so you go straight from a successful lure to serving a portal with no manual setup.
+
+---
+
 ## Optional Features
 - **No GPS Mode**:
   - If GPS is unavailable, SSIDs can still be logged and used for attacks.

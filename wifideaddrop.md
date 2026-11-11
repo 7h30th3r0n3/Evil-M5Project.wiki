@@ -62,8 +62,9 @@ Everything happens locally, offline, and disappears as soon as the device is sto
   <li>📶 Wi-Fi Access Point with cloned SSID</li>
   <li>🌐 Captive portal compatible with Android, iOS and Windows</li>
   <li>📤 Anonymous file uploads (any type)</li>
-  <li>📥 Public file listing and downloads</li>
-  <li>📝 Anonymous text notes (append-only)</li>
+  <li>📥 Public "View Deposits" page: lists uploaded files to download <b>and renders the notes</b> left by visitors</li>
+  <li>📝 Anonymous text notes (append-only), shown right in the Deposits page</li>
+  <li>📎 Upload page shows the selected file name and size before sending</li>
   <li>📊 Real-time on-device dashboard</li>
   <li>📈 Live throughput graphs (upload / download)</li>
   <li>💾 SD card storage</li>
@@ -80,8 +81,8 @@ While the Dead Drop is active, the Cardputer displays a live dashboard:
 <ul>
   <li><strong>Clients</strong>: number of connected devices</li>
   <li><strong>Uploads</strong>: total completed uploads</li>
-  <li><strong>Downloads</strong>: total completed downloads</li>
-  <li><strong>Files</strong>: current number of stored files</li>
+  <li><strong>Downloads</strong>: number of file downloads served</li>
+  <li><strong>Files</strong>: uploaded files on the card (the <code>notes.txt</code> store is not counted)</li>
   <li><strong>IO Throughput</strong>: KB/s upload & download</li>
 </ul>
 
@@ -110,7 +111,7 @@ All content is stored on the SD card:
 </pre>
 
 <ul>
-  <li><code>notes.txt</code> contains all submitted text notes (append-only)</li>
+  <li><code>notes.txt</code> contains all submitted text notes (append-only); they are rendered in the "View Deposits" page, not listed as a downloadable file</li>
   <li>Files are saved with sanitized filenames to prevent path traversal</li>
 </ul>
 
