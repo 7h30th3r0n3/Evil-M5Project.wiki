@@ -55,9 +55,12 @@ the two sides. Both run on one radio, so the softAP is created on the uplink's c
 reassociates onto a new channel the AP is re-created to follow it (otherwise victims lose the AP).
 </p>
 <p>
-A tiny <b>DNS server on port 53</b> answers <b>every</b> query with the AP's own IP (<code>192.168.4.1</code>,
-60 s TTL), so every hostname resolves back to the Cardputer, and each queried name is logged. Victims then
-connect to the Cardputer on port 80 or 443:
+A tiny <b>DNS server on port 53</b> answers every <b>A</b> (and ANY) query with the AP's own IP
+(<code>192.168.4.1</code>, 60 s TTL), so every hostname resolves back to the Cardputer, and each queried name
+is logged. <b>AAAA</b> (IPv6) and <b>HTTPS/SVCB</b> (type 65) queries get an authoritative <b>empty NOERROR</b>
+answer, so a dual-stack client falls back cleanly to IPv4 (and routes through the relay) instead of stalling on
+a bogus A-for-AAAA reply or jumping to QUIC/HTTP3 that would bypass the TCP relay. Victims then connect to the
+Cardputer on port 80 or 443:
 </p>
 <ul>
   <li><b>HTTP (port 80)</b> - the relay buffers the request head, reads the <code>Host:</code> header and the
@@ -115,7 +118,7 @@ relayed. It still reassembles cleanly in Wireshark and carries the real payloads
 <hr/>
 
 <h2>🎛️ Setup &amp; Controls</h2>
-<p>The <b>MITM Proxy</b> menu has five entries (the current uplink SSID, rogue SSID, and rogue-pass mode are shown inline):</p>
+<p>The <b>MITM Proxy</b> menu has six entries (the current uplink SSID, rogue SSID, and rogue-pass mode are shown inline):</p>
 <table>
   <tr><th>Entry</th><th>Purpose</th></tr>
   <tr><td><code>Set uplink SSID</code></td><td>The real network to relay through (auto-filled if the device is already connected)</td></tr>
@@ -123,6 +126,7 @@ relayed. It still reassembles cleanly in Wireshark and carries the real payloads
   <tr><td><code>Set rogue SSID</code></td><td>The AP victims see - default <code>Evil-Guest</code></td></tr>
   <tr><td><code>Set rogue pass</code></td><td>WPA2 if 8+ characters, <b>open</b> if left empty (the menu shows <code>:WPA2</code> or <code>:open</code>)</td></tr>
   <tr><td><code>Start MITM proxy</code></td><td>Brings up AP+STA, DNS and the relays - asks "Capture to PCAP?" first</td></tr>
+  <tr><td><code>USB MITM (gadget) + reboot</code></td><td>Arms the USB RNDIS gadget variant and reboots - victims arrive over <b>USB</b> instead of the rogue AP (see <b>USB Gadget Mode</b> below)</td></tr>
 </table>
 <p>
 Menu navigation: <code>;</code> up, <code>.</code> down, <code>ENTER</code> select, <code>BACKSPACE</code>
@@ -148,6 +152,29 @@ relays exit, closes the capture, and tears everything down cleanly.
   <li><code>BACKSPACE</code> to stop. Pull <code>/evil/mitm/session.log</code> for the full log and
       <code>cap_*.pcap</code> into Wireshark for the reassembled streams.</li>
 </ol>
+
+<hr/>
+
+<h2>📡 USB Gadget Mode (no WiFi AP)</h2>
+<p>
+The same relay engine can take its victim over <b>USB instead of a rogue WiFi AP</b>. The
+<code>USB MITM (gadget) + reboot</code> entry arms an <b>RNDIS USB network gadget</b> and reboots; an early
+boot-hook brings the gadget up before the normal firmware. The victim PC gets a trapped DHCP lease on
+<code>192.168.7.2</code> (gateway and DNS set to the Cardputer at <code>192.168.7.1</code>), while the
+Cardputer's <b>WiFi STA link provides the real uplink</b>. The DNS redirect and the :80 / :443 relays work
+exactly as in AP mode, and the PCAP + session log are written to SD under <code>/evil/mitm/</code>.
+</p>
+<ul>
+  <li><b>Victim side:</b> USB only - the host sees a USB Ethernet adapter, no WiFi needed. Traffic is relayed
+      out over the Cardputer's WiFi uplink.</li>
+  <li><b>Diagnostics:</b> <code>/evil/mitm/usbmitm.log</code> records the WiFi status and IP, the default netif,
+      the STA DNS server, DHCP leases and the live relay counters.</li>
+  <li><b>Host routing note:</b> as with any trapped DHCP, a Linux wired profile may need
+      <code>ipv4.never-default</code> / <code>ipv4.ignore-auto-dns</code> set appropriately so the box keeps a
+      usable configuration while the test runs.</li>
+  <li>While the gadget is armed the USB <b>serial console is replaced by the RNDIS NIC</b>; quit the gadget to
+      get the serial console back.</li>
+</ul>
 
 <hr/>
 
