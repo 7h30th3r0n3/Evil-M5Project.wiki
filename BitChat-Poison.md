@@ -45,7 +45,7 @@ only used briefly at entry to sync the clock (see below); no HAT.
        Chat   -&gt; join a peer as central, announce a stable identity, send/receive public messages
        Node   -&gt; advertise the service + serve GATT: the phone connects to US
        Monitor-&gt; raw decode of every packet ([PEER]/[MSG]/[RAW]) + optional relay (TTL--)
-  3b INJECT (Public Spam / IMG Spam / Send SD file / Grow mesh):
+  3b INJECT (Public Spam / IMG Spam / Send SD file / Image bomb / Grow mesh):
        connect target -&gt; sync clock from its traffic -&gt; announce a FRESH phantom -&gt; transmit
        (each spammed item = a new Ed25519 identity, so the phone sees many senders, not one flooder)
 </pre>
@@ -106,6 +106,7 @@ mode's advertising / GATT server is explicitly stopped so other BLE modules can 
   <tr><td><code>Public Spam</code></td><td><b>Injection.</b> Floods the public channel with signed messages, a <b>fresh phantom identity per message</b> (announce + message from it), so the phone sees many distinct senders and no anti-flood triggers. Nick and message come from SD <code>.txt</code> lists or single keyboard values; default 50, runs continuously until BKSP</td></tr>
   <tr><td><code>IMG Spam</code></td><td><b>Injection.</b> Loops over a folder of memes/images on the SD card (<code>/evil/bitchat/img</code>, jpg/png/gif, &le; 8 KB) and sends each via BitChat <b>file transfer</b> (type <code>0x22</code>), fresh phantom per image. Sender nick = SD nick list, or a keyboard <b>base</b> name (fixed, or <code>base+random</code> 4-hex suffix per send)</td></tr>
   <tr><td><code>Send SD file</code></td><td><b>Injection.</b> Navigable SD file browser; sends one image/sound file (&le; 8 KB) via file transfer (type <code>0x22</code>), announcing a <code>ghost</code> phantom first. One BLE write if the packet &le; 480 B, else BitChat fragmentation (type <code>0x20</code>)</td></tr>
+  <tr><td><code>Image bomb</code></td><td><b>Crash (DoS).</b> Sends a built-in <b>PNG decompression bomb</b>: a 6000&times;6000 1-bit image only ~4.5 KB on the wire that decodes to a <b>144 MB</b> ARGB_8888 bitmap, above Android's 100 MB RecordingCanvas limit. The receiving client decodes it without downscaling and does not catch <code>OutOfMemoryError</code>, so the app crashes. Sent via file transfer (type <code>0x22</code>, fragmented) under a fresh phantom. Payload is baked into the firmware (no SD needed); it stops as soon as the target drops after a send (the crash) and shows "Target crashed"</td></tr>
   <tr><td><code>Grow mesh</code></td><td><b>Injection.</b> Announce-flood: injects phantom <b>peers</b> only (announce, <b>no message</b>), a fresh identity per announce, to populate the target's roster with fake nodes. Names from an SD list or a keyboard base; default 20, continuous until BKSP</td></tr>
 </table>
 <p>
@@ -145,7 +146,8 @@ never attacked.
   <li>To just participate: pick <code>Chat (join peer)</code> (choose a nick, pick a peer, type messages;
       <code>,</code> for the roster) or <code>Node (discoverable)</code> so the phone connects to you. Use
       <code>Monitor live</code> to watch raw mesh traffic.</li>
-  <li>To inject: pick <code>Public Spam</code> / <code>IMG Spam</code> / <code>Grow mesh</code>. It re-scans,
+  <li>To inject: pick <code>Public Spam</code> / <code>IMG Spam</code> / <code>Send SD file</code> /
+      <code>Image bomb</code> (crash) / <code>Grow mesh</code>. It re-scans,
       you <code>Choose target</code>, it connects and waits to <b>sync the clock from the target's traffic</b>
       (talk in the app, or <code>`</code> to skip - packets may then be rejected).</li>
   <li>Answer the prompts: message count, and whether to use a <b>custom SD nick / message list</b> (else a
@@ -199,6 +201,11 @@ never attacked.
       are never touched.</li>
   <li><b>File size cap.</b> Files / images are capped at 8 KB; &le; 480 B go in a single write, larger ones use
       BitChat's own fragmentation (type <code>0x20</code>). Oversized or low-heap items are skipped cleanly.</li>
+  <li><b>Image bomb is a real crash exploit.</b> It makes the target app <b>crash</b> (OOM), not just display spam -
+      only use it where you are authorized to cause a denial of service. It is currently a <b>broadcast</b> (any
+      client that renders the message in range crashes); the persisted <b>DM</b> variant (crash on every open of the
+      conversation) is not yet implemented. The firmware builds the packet once (the PNG is constant) and stops the
+      moment the link drops after a send, so it no longer spins reconnecting to a target it just crashed.</li>
   <li><b>Type-byte values are best-effort.</b> The external MessageType enum was not fully located in the
       sources; the type bytes above are canonical defaults from historic BitChat releases and are parameterised
       in code - verify against the target (the passive Monitor is there to read the real values). The exact
