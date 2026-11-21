@@ -2,11 +2,12 @@
   <h1>💡 LED-B-GONE</h1>
   <p>
     A BLE <strong>"TV-B-Gone" for smart LED strips</strong>. It scans for commodity Bluetooth LED
-    controllers, fingerprints them into one of <strong>five families</strong>, and can turn them
+    controllers, fingerprints them into one of <strong>eleven families</strong>, and can turn them
     <strong>OFF</strong> in a sweep, flood them with chaos in <strong>STORM</strong>, or take fine
-    control of one with <strong>Panel</strong> - all over the Cardputer's built-in radio, with a
-    live target list showing family and RSSI. These controllers ship with no authentication,
-    pairing or encryption (CWE-306), so a plain GATT write is all it takes.
+    control of one with <strong>Panel</strong> - all over the Cardputer's built-in radio, with an
+    M5GFX target list showing a coloured <b>family chip</b> and an <b>RSSI bar graph</b> per row.
+    These controllers ship with no authentication, pairing or encryption (CWE-306), so a plain GATT
+    write is all it takes.
   </p>
 </div>
 
@@ -38,10 +39,10 @@ mixed BLE technologies). No HAT, no SD card needed unless you use the scope allo
 <h2>🚀 Workflow</h2>
 <pre>
   Cardputer (BLE central)  --(GATT write, no auth)-->  commodity LED controller
-                                                             (ELK / Triones / Zengge / SP110E / Govee)
+        (ELK / Triones / Zengge / SP110E / Govee / iDeal / HiLite / BJ_LED / A0crc / Playbulb / Yeelight)
 
   1. Enter menu : WiFi off, BLEDevice::init, TX power max (P9)   -> 0 RAM used at boot
-  2. Scan 5 s   : active scan, match name-prefix + service UUID  -> family-tagged target list
+  2. Scan 5 s   : active scan, match name-prefix (then service UUID) -> family-tagged target list
   3. Filter     : RSSI >= floor  AND  family enabled  AND  (scope off OR MAC in allowlist)
   4. Act on targets :
        o : OFF    -> sweep every attackable target, send its family power-off sequence
@@ -58,8 +59,10 @@ mixed BLE technologies). No HAT, no SD card needed unless you use the scope allo
 On entry the module shuts WiFi down, brings up Bluedroid BLE at <b>maximum TX power</b>
 (<code>ESP_PWR_LVL_P9</code>) for range, and runs a <b>5-second active scan</b> (interval 45, window
 30). Each advertiser is passed through a <b>fingerprinter</b> that matches on <b>name prefix</b> and,
-as a fallback, an <b>advertised 16-bit service UUID</b>, classifying it into one of five families (or
-ignoring it). The result is a live target list showing name, family label and RSSI.
+as a fallback, an <b>advertised service UUID</b>, classifying it into one of <b>eleven families</b> (or
+ignoring it). Name matching runs <b>first</b> because several families share service <code>0xFFF0</code>
+(ELK, iDealLED, Yeelight Blue). The result is a live M5GFX target list: each row shows the name, a
+<b>coloured family chip</b> and a 4-bar <b>RSSI graph</b>, with out-of-scope targets greyed out.
 </p>
 <p>
 Every action is a <b>GATT write without response</b> to the write characteristic for that family
@@ -94,10 +97,29 @@ or above the <b>floor</b>, and (when scope is on) the MAC is in the <b>allowlist
   <tr><td><b>Zengge</b></td><td><code>LEDnetWF</code>, <code>IOTBT</code>, <code>SURPLIFE</code></td><td><code>0xFF01</code></td></tr>
   <tr><td><b>SP110E</b></td><td><code>SP110E</code>, <code>SP107E</code>, <code>SP105E</code>, or service <code>0xFFE0</code></td><td><code>0xFFE1</code> (+ <code>0xFFE2</code> init)</td></tr>
   <tr><td><b>Govee</b></td><td><code>ihoment_H6</code>, <code>Govee_H6</code>, <code>GBK_H6</code></td><td><code>00010203-0405-0607-0809-0a0b0c0d2b11</code></td></tr>
+  <tr><td><b>iDeal</b></td><td><code>ISP-</code>, <code>IDEAL</code> (also adv. <code>0xFFF0</code>, disambiguated by name)</td><td><code>d44bc439-abfd-45a2-b575-925416129600</code></td></tr>
+  <tr><td><b>HiLite</b></td><td><code>L7161</code>, <code>HiLight</code> (HiLighting app, Nordic UART)</td><td><code>6e400002-b5a3-f393-e0a9-e50e24dcca9e</code></td></tr>
+  <tr><td><b>BJ_LED</b></td><td><code>BJ_LED</code> (MohuanLED app, MAC <code>FF:FF:*</code>)</td><td><code>0000ee01-0000-1000-8000-00805f9b34fb</code></td></tr>
+  <tr><td><b>A0crc</b></td><td>advertised service <code>0xE031</code> (ELK-lookalike, custom service)</td><td><code>0xA031</code></td></tr>
+  <tr><td><b>Playbulb</b></td><td><code>PLAYBULB</code>, <code>MIPOW</code>, or service <code>0xFF02</code></td><td><code>0xFFFC</code></td></tr>
+  <tr><td><b>Yeelight</b></td><td><code>Yeelight Blue</code> (Blue II bulb, service <code>0xFFF0</code>)</td><td><code>0xFFF1</code> (ASCII payload)</td></tr>
 </table>
 <p>
-All five families are <b>enabled by default</b>; any can be toggled off in Settings. Frame formats
-(byte-exact):
+<b>Lotus Lantern</b> strips are detected as <b>ELK</b> (same protocol). All eleven families are
+<b>enabled by default</b>; any can be toggled off in Settings. New-family frame formats (byte-exact,
+each sourced from public reverse-engineering - see the project research notes):
+</p>
+<table>
+  <tr><th>Family</th><th>Power-off</th><th>Notes</th></tr>
+  <tr><td>iDeal</td><td><code>79 D1 DB A4 09 19 C2 46 A8 58 0A E7 D1 1B 78 84</code></td><td>AES-128-ECB with a <b>fixed public key, no nonce</b> -> the OFF/ON ciphertexts are constant; STORM flickers the two constants (no per-frame crypto)</td></tr>
+  <tr><td>HiLite</td><td><code>55 01 02 00</code></td><td>colour <code>55 07 01 R G B</code>, brightness <code>55 03 01 v 02</code></td></tr>
+  <tr><td>BJ_LED</td><td><code>69 96 02 01 00</code></td><td>colour <code>69 96 05 02 R G B</code></td></tr>
+  <tr><td>A0crc</td><td><code>A0 11 04 00 70 E1</code></td><td><code>A0 cmd len payload</code> + <b>CRC16/MODBUS</b> (little-endian); colour <code>A0 15 06 R G B</code> + CRC computed on-device</td></tr>
+  <tr><td>Playbulb</td><td><code>00 00 00 00</code></td><td>char <code>0xFFFC</code>, format <code>WW R G B</code> (all zero = off)</td></tr>
+  <tr><td>Yeelight</td><td><code>",,,0,,,…"</code> (18-byte ASCII, brightness 0)</td><td>best-effort - control char <code>0xFFF1</code> takes an ASCII <code>R,G,B,bright</code> string</td></tr>
+</table>
+<p>
+Frame formats of the original five families (byte-exact):
 </p>
 <table>
   <tr><th>Family</th><th>Colour frame</th><th>Power-off sequence</th></tr>
@@ -174,7 +196,8 @@ scope, step the RSSI floor, or enable/disable a family), <code>BACKSPACE</code> 
   <tr><td>Char lookup</td><td>Walks all discovered services/characteristics by UUID (handles variable service UUIDs)</td></tr>
   <tr><td>STORM rate</td><td>~6 frames per connection, ~80 ms per frame, round-robin over attackable targets</td></tr>
   <tr><td>Safety gates</td><td>RSSI floor (default <code>-70 dBm</code>), per-family enable, optional MAC allowlist</td></tr>
-  <tr><td>Scope file</td><td><code>/ledbgone_scope.txt</code> on SD, one MAC per line (substring match, case-insensitive)</td></tr>
+  <tr><td>Scope file</td><td><code>/evil/ble/ledbgone_scope.txt</code> on SD, one MAC per line (substring match, case-insensitive)</td></tr>
+  <tr><td>UI</td><td>M5GFX: title/footer bars, coloured per-family chips, RSSI bar graphs, OFF progress gauge, scrollable Settings</td></tr>
   <tr><td>Serial log</td><td>Prefixed <code>[LEDBG]</code> (scan results, connects, frames, settings changes)</td></tr>
   <tr><td>Vuln class</td><td>CWE-306 - missing authentication / pairing / encryption on the controllers</td></tr>
   <tr><td>Scope</td><td>Owned or authorized hardware only</td></tr>
@@ -194,7 +217,7 @@ scope, step the RSSI floor, or enable/disable a family), <code>BACKSPACE</code> 
   <li><b>Zengge OFF is best-effort.</b> Firmwares diverge, so it sends both an enveloped and a raw
       power-off payload and hopes one lands; a given strip may ignore it.</li>
   <li><b>Scope ON with no list = nothing happens.</b> If the allowlist is enabled but
-      <code>/ledbgone_scope.txt</code> is missing or empty, every target is skipped (fail-closed).</li>
+      <code>/evil/ble/ledbgone_scope.txt</code> is missing or empty, every target is skipped (fail-closed).</li>
   <li><b>The RSSI floor really filters.</b> Strips weaker than the floor (default <code>-70 dBm</code>)
       are skipped in sweeps and excluded from STORM; loosen it in Settings (it cycles up to
       <code>-40</code>, then wraps to <code>-100</code>) if a legitimate target is being missed.</li>
@@ -202,4 +225,12 @@ scope, step the RSSI floor, or enable/disable a family), <code>BACKSPACE</code> 
       Cardputer is connected the strip's own app typically cannot reconnect.</li>
   <li><b>No status/read-back.</b> All commands are write-without-response and fire-and-forget; the
       module reports what it <i>sent</i>, not what the strip actually did.</li>
+  <li><b>Shared service <code>0xFFF0</code>.</b> ELK, iDealLED and Yeelight Blue all advertise it, so
+      detection is by <b>name first</b>; a nameless <code>0xFFF0</code> advertiser defaults to ELK and
+      may need its real family forced if the ELK frames do not take.</li>
+  <li><b>iDealLED needs no on-device crypto.</b> Its key is fixed and public, so the OFF/ON ciphertexts
+      are constants baked into the firmware; colour changes would need live AES, so Panel colour maps to
+      plain ON for that family.</li>
+  <li><b>Yeelight Blue OFF is best-effort.</b> The ASCII brightness-0 payload is inferred, not sniffed
+      from that exact bulb; treat it as experimental until confirmed on hardware.</li>
 </ul>

@@ -95,5 +95,6 @@
 - [BitChat Poison](BitChat-Poison)
 - [Lockpicker](Lockpicker)
 - [LED-B-GONE](LED-B-GONE)
+- [WEP Cracker](WEP-Cracker)
 - [Settings](Settings)
 - [Customing Theming](Customing-Theming)
