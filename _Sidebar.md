@@ -2,6 +2,7 @@
 
 **⚙️ Getting started**
 - [Installation](Installation)
+- [Compatibility](Compatibility)
 - [ESP32 Rig / Slave](Slave)
 - [ESP32 RIG Tutorial](esp32-rig-tutorial)
 - [Admin WebUI](adminwebui)
@@ -115,3 +116,7 @@
 - [LLM Chat Stream](LLM-Chat-Stream)
 - [EvilChatMesh](EvilChatMesh)
 - [ESP32C5 Serial](ESP32C5-Serial)
+
+**🧑‍💻 Contributing**
+- [Architecture](Architecture)
+- [Adding a Feature](Adding-a-Feature)
