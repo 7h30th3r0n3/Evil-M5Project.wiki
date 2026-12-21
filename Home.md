@@ -192,11 +192,6 @@ Pick a category in the sidebar, then a module, for its "what it does", quick-sta
     <th>Buy</th>
   </tr>
   <tr>
-    <td><strong>SD Card</strong> <sub>(FAT32)</sub></td>
-    <td>Captures, portals, maps, WiGLE (strongly recommended)</td>
-    <td>any</td>
-  </tr>
-  <tr>
     <td><strong>Cap CC1101-NFC</strong> <sub>(Cardputer)</sub></td>
     <td>Sub-GHz + NFC toolkits</td>
     <td><a href="https://shop.m5stack.com/products/cap-cc1101-nfc-for-cardputer?ref=7h30th3r0n3">M5Stack</a></td>
