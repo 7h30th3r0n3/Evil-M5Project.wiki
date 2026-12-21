@@ -15,19 +15,24 @@
 
   <blockquote><i>Disclaimer:</i> The creator of Evil-M5Project is not responsible for any misuse of this tool. It is intended solely for ethical and educational purposes. Use it only on networks, radios and devices you own or are explicitly authorized to test, and comply with all applicable laws in your jurisdiction. Misuse or illegal use is strictly prohibited and not supported.</blockquote>
 
-</div>
+
 
 ---
 
 ## 🚀 Start here
 
-- **New here?** Flash and set up your device: [Installation](Installation)
-- **What runs on your board?** Per-module, per-device matrix: [Compatibility](Compatibility)
-- **Multi-board wardriving:** [ESP32 Rig / Slave](Slave) · [ESP32 RIG Tutorial](ESP32-RIG-tutorial)
-- **Drive it remotely:** [Admin WebUI](adminwebui) · [Serial API](Serial-API)
-- **Want to add a module?** [Architecture](Architecture) · [Adding a Feature](Adding-a-Feature)
+**New here?** Flash and set up your device: [Installation](Installation)</br>
+
+**What runs on your board?** Per-module, per-device matrix: [Compatibility](Compatibility)</br>
+
+**Multi-board wardriving:** [ESP32 Rig / Slave](Slave) · [ESP32 RIG Tutorial](ESP32-RIG-tutorial)</br>
+
+**Drive it remotely:** [Admin WebUI](adminwebui) · [Serial API](Serial-API)</br>
+
+**Want to add a module?** [Architecture](Architecture) · [Adding a Feature](Adding-a-Feature)</br>
 
 ---
+
 
 ## 🧰 Modules by category
 
@@ -234,8 +239,8 @@ Pick a category in the sidebar, then a module, for its "what it does", quick-sta
 
 ## 💬 Community &amp; support
 
-- **Discord:** [Join the Evil-M5 Discord](https://discord.com/invite/qbwAJch25S)
-- **Repo:** [Evil-M5Project](https://github.com/7h30th3r0n3/Evil-M5Project)
-- **Ko-fi:** [Support the project](https://ko-fi.com/7h30th3r0n3)
+**Discord:** [Join the Evil-M5 Discord](https://discord.com/invite/qbwAJch25S) </br>
+**Repo:** [Evil-M5Project](https://github.com/7h30th3r0n3/Evil-M5Project) </br>
+**Ko-fi:** [Support the project](https://ko-fi.com/7h30th3r0n3) </br>
 
 ---
