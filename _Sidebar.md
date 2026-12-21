@@ -103,6 +103,7 @@
 - [Cap LoRaWAN](Cap-LoRaWAN)
 - [PoisonMesh](PoisonMesh)
 - [PoisonCore](PoisonCore)
+- [nRF24 Scanner](nRF24-Scanner)
 
 **🛠️ Tooling & system**
 - [BadUSB](BadUSB)
@@ -113,3 +114,4 @@
 - [Honeypot](Honeypot)
 - [LLM Chat Stream](LLM-Chat-Stream)
 - [EvilChatMesh](EvilChatMesh)
+- [ESP32C5 Serial](ESP32C5-Serial)
