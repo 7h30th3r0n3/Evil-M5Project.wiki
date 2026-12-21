@@ -2,7 +2,7 @@ Designed to spam face and name on all pwnagotchi devices nearby and can be used 
 You can change the face and message sended in a text file. 
  
 <div align="center"> 
-    <img src="https://github.com/7h30th3r0n3/PwnGridSpam/blob/main/1.jpg" width=50% align="center" >
+    <img src="https://raw.githubusercontent.com/7h30th3r0n3/PwnGridSpam/main/1.jpg" width=50% align="center" >
  </div>
 
 ## Demo

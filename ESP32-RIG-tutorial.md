@@ -59,7 +59,7 @@ Once that’s done, we can start soldering our ESP32s onto the board. We will so
 
 Soldering the ESPs onto their mounts:  
 <p align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/PierreAdams/image4.jpg" width="700px" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/PierreAdams/image4.jpg" width="700px" />
 </p>
 
 <p align="center">
@@ -68,7 +68,7 @@ Soldering the ESPs onto their mounts:
 
 Here’s the work once finished (relatively straight)  
 <p align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/PierreAdams/image21.jpg" width="700px" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/PierreAdams/image21.jpg" width="700px" />
 </p>
 
 Power test to check if all the ESPs are properly powered:  
@@ -97,7 +97,7 @@ I didn’t take many photos of the 3D printing process itself, but here’s what
 </p>
 
 <p align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/PierreAdams/IMG_9904.jpg" width="700px" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/PierreAdams/IMG_9904.jpg" width="700px" />
 </p>
 
 <p align="center">
@@ -105,19 +105,19 @@ I didn’t take many photos of the 3D printing process itself, but here’s what
 </p>
 
 <p align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/PierreAdams/IMG_9909.jpg" width="700px" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/PierreAdams/IMG_9909.jpg" width="700px" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/PierreAdams/IMG_9912.jpg" width="700px" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/PierreAdams/IMG_9912.jpg" width="700px" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/PierreAdams/IMG_9915.jpg" width="700px" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/PierreAdams/IMG_9915.jpg" width="700px" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/PierreAdams/IMG_9914.jpg" width="700px" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/PierreAdams/IMG_9914.jpg" width="700px" />
 </p>
 
 ## Code, Détail & Explanation 
@@ -191,62 +191,62 @@ Big Thx to @Nefast for STL files and pictures !
 <table style="width:100%; border-collapse: collapse;">
   <tr>
     <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-1.jpg" width="200px" />
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-1.jpg" width="200px" />
     </td>
     <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-2.jpg" width="200px" />
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-2.jpg" width="200px" />
     </td>
     <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-3.jpg" width="200px" />
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-3.jpg" width="200px" />
     </td>
     <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-4.jpg" width="200px" />
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-4.jpg" width="200px" />
     </td>
     <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-5.jpg" width="200px" />
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-5.jpg" width="200px" />
     </td>
     <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-6.jpg" width="200px" />
-    </td>
-  </tr>
-  <tr>
-    <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-7.jpg" width="200px" />
-    </td>
-    <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-8.jpg" width="200px" />
-    </td>
-    <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-9.jpg" width="200px" />
-    </td>
-    <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-10.jpg" width="200px" />
-    </td>
-    <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-11.jpg" width="200px" />
-    </td>
-    <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-12.jpg" width="200px" />
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-6.jpg" width="200px" />
     </td>
   </tr>
   <tr>
     <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-13.jpg" width="200px" />
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-7.jpg" width="200px" />
     </td>
     <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-14.jpg" width="200px" />
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-8.jpg" width="200px" />
     </td>
     <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-15.jpg" width="200px" />
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-9.jpg" width="200px" />
     </td>
     <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-16.jpg" width="200px" />
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-10.jpg" width="200px" />
     </td>
     <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-17.jpg" width="200px" />
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-11.jpg" width="200px" />
     </td>
     <td style="border:1px solid #ccc; padding:5px; text-align:center;">
-      <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Nefast/nefast-rig-18.jpg" width="200px" />
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-12.jpg" width="200px" />
+    </td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #ccc; padding:5px; text-align:center;">
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-13.jpg" width="200px" />
+    </td>
+    <td style="border:1px solid #ccc; padding:5px; text-align:center;">
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-14.jpg" width="200px" />
+    </td>
+    <td style="border:1px solid #ccc; padding:5px; text-align:center;">
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-15.jpg" width="200px" />
+    </td>
+    <td style="border:1px solid #ccc; padding:5px; text-align:center;">
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-16.jpg" width="200px" />
+    </td>
+    <td style="border:1px solid #ccc; padding:5px; text-align:center;">
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-17.jpg" width="200px" />
+    </td>
+    <td style="border:1px solid #ccc; padding:5px; text-align:center;">
+      <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Nefast/nefast-rig-18.jpg" width="200px" />
     </td>
   </tr>
 </table>
@@ -271,8 +271,8 @@ Big Thx to @Nefast for STL files and pictures !
 Big Thx to @hosseios for pictures ! 
 <p align="center">
 
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Hosseios/hosseios-1.jpg" width="400px" />
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/esp32rig/Hosseios/hosseios-2.jpg" width="400px" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Hosseios/hosseios-1.jpg" width="400px" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/esp32rig/Hosseios/hosseios-2.jpg" width="400px" />
 </p>
 
 # UNDER CONSTRUCTION

@@ -35,7 +35,7 @@
 ## 🧭 Menu
 
 <div align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Core2/blob/main/Github-Img/SpecialPages.png" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Core2/main/Github-Img/SpecialPages.png" />
 </div>
 
 ---
@@ -46,7 +46,7 @@
 Lists captured portal submissions in a structured view.
 
 <div align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Core2/blob/main/Github-Img/credentials.png" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Core2/main/Github-Img/credentials.png" />
 </div>
 
 ---
@@ -55,7 +55,7 @@ Lists captured portal submissions in a structured view.
 Uploads files to the SD card (drag & drop / multi-file), with directory selection.
 
 <div align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Core2/blob/main/Github-Img/upload-to-sd.png" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Core2/main/Github-Img/upload-to-sd.png" />
 </div>
 
 ---
@@ -64,7 +64,7 @@ Uploads files to the SD card (drag & drop / multi-file), with directory selectio
 Browse SD contents and perform file operations: **list, view, download, edit, delete**.
 
 <div align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Core2/blob/main/Github-Img/browse-sd.png" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Core2/main/Github-Img/browse-sd.png" />
 </div>
 
 ---
@@ -73,7 +73,7 @@ Browse SD contents and perform file operations: **list, view, download, edit, de
 Configure portal/AP settings: **SSID**, optional **WPA2 password** (empty = open), and the **HTML portal page**.
 
 <div align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Core2/blob/main/Github-Img/setup-portal.png" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Core2/main/Github-Img/setup-portal.png" />
 </div>
 
 ---
@@ -82,7 +82,7 @@ Configure portal/AP settings: **SSID**, optional **WPA2 password** (empty = open
 List available scripts and execute them remotely by clicking the entry.
 
 <div align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Core2/blob/main/Github-Img/run-script.png" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Core2/main/Github-Img/run-script.png" />
 </div>
 
 ---
@@ -91,7 +91,7 @@ List available scripts and execute them remotely by clicking the entry.
 Triggers full network scan routine. UI indicates progress and returns when completed.
 
 <div align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Core2/blob/main/Github-Img/scan-network.png" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Core2/main/Github-Img/scan-network.png" />
 </div>
 
 ---
@@ -100,7 +100,7 @@ Triggers full network scan routine. UI indicates progress and returns when compl
 Live operational telemetry (SSID, portal state, IP, clients, credentials count, stack/RAM, battery, uptime).
 
 <div align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Core2/blob/main/Github-Img/monitor-status.png" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Core2/main/Github-Img/monitor-status.png" />
 </div>
 
 ---

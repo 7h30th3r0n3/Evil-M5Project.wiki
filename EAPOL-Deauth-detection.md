@@ -6,7 +6,7 @@ This feature also detects nearby pwnagotchi by printing the name and number of p
 in this way you can know if you are under attacked.
 
 <div align="center">
-<img src="https://github.com/7h30th3r0n3/Evil-M5Core2/blob/main/Github-Img/1713957998859.jpg" width="300" />
+<img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Core2/main/Github-Img/1713957998859.jpg" width="300" />
 </div>
 
 - Channel : Current Channel

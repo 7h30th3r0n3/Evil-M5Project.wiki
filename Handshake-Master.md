@@ -47,8 +47,8 @@ You could add a esp32-C5 to have all the 2.4/5.8Ghz band !
 </p>
 
 <div align="center">
-<img src="https://github.com/7h30th3r0n3/Evil-M5Core2/blob/main/Github-Img/slavemonster1.jpg" width="300" /> 
-<img src="https://github.com/7h30th3r0n3/Evil-M5Core2/blob/main/Github-Img/slavemonster2.jpg" width="300" />
+<img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Core2/main/Github-Img/slavemonster1.jpg" width="300" /> 
+<img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Core2/main/Github-Img/slavemonster2.jpg" width="300" />
 </div>
 
 <hr/>

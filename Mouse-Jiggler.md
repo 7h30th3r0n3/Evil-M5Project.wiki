@@ -3,7 +3,7 @@
 🖱️ Simulates regular mouse movement over USB to prevent screen lock or idle timeout. Includes adjustable delay, pixel range, and a bouncing animation on M5Stack Cardputer.
 
 <p align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/mousejiggling.gif?raw=true" alt="Mouse Jiggler demo" width="300">
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/mousejiggling.gif?raw=true" alt="Mouse Jiggler demo" width="300">
 </p>
 
 ---

@@ -10,5 +10,5 @@ Execute network scans, capture credentials, and run BadUSB scripts remotely.
    - Making it ideal for ethical testing and controlled penetration testing purpose.
 
 <div align="center">
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/ReverseTCP.jpg" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/ReverseTCP.jpg" />
 </div>

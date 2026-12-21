@@ -5,7 +5,7 @@
 
 A simple responder like, that answers NBNS/LLMNR and SMB discovery requests, captures NTLMv2 hashes, and logs them.
 
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Project/blob/main/Github-Img/LLMNR-NBNS-SMB-NTLM.jpg" width="600" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Project/main/Github-Img/LLMNR-NBNS-SMB-NTLM.jpg" width="600" />
 
 ## 🚀 Main Features
 

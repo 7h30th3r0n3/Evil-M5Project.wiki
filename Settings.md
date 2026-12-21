@@ -27,7 +27,7 @@
 
 <div align="center">
   <!-- Replace with your real file when available -->
-  <img src="https://github.com/7h30th3r0n3/Evil-M5Core2/blob/main/Github-Img/settings.png" />
+  <img src="https://raw.githubusercontent.com/7h30th3r0n3/Evil-M5Core2/main/Github-Img/settings.png" />
 </div>
 
 ---
