@@ -44,6 +44,8 @@
 
 **🔐 Portal**
 - [Captive Portal Management](Captive-Portal-Management)
+- [Portal Pages (catalog)](Portal-Pages)
+- [Build a Portal (tutorial)](Captive-Portal-Tutorial)
 - [Admin WebUI](adminwebui)
 - [Remote Web Server](Remote-Web-Server)
 - [Check Credential](Check-Credential)
