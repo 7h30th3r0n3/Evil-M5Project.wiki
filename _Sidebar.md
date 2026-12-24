@@ -3,6 +3,7 @@
 **⚙️ Getting started**
 - [Installation](Installation)
 - [Compatibility](Compatibility)
+- [HAT / CAP Configuration](HAT-CAP-Configuration)
 - [Controls](Controls)
 - [ESP32 Rig / Slave](Slave)
 - [ESP32 RIG Tutorial](ESP32-RIG-tutorial)
